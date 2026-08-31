@@ -5646,7 +5646,12 @@
     "Legacy metric; first-content timing was not recorded.": "Legacy metric; first-content timing was not recorded.",
     "First upstream event; not first model content.": "First upstream event; not first model content.",
     "End-to-end output rate": "End-to-end output rate",
-    "Output tokens / total duration; not model generation speed.": "Output tokens / total duration; not model generation speed."
+    "Output tokens / total duration; not model generation speed.": "Output tokens / total duration; not model generation speed.",
+    "keys.rateBadge.rpmLabel": "{{rpm}} RPM",
+    "keys.rateBadge.rpmLabelK": "{{rpmK}}K RPM",
+    "keys.rateBadge.channelTooltip": "This group has a station-wide ceiling of {{rpm}} requests per minute, shared by all users. Independent of your personal concurrency limit.",
+    "keys.rateBadge.tierTooltip": "Your tier's personal in-flight concurrency limit.",
+    "keys.rateBadge.commercialTooltip": "Commercial contract tier."
   },
   "Upstream Error Masking": "Upstream Error Masking",
   "Error Message Masking": "Error Message Masking",

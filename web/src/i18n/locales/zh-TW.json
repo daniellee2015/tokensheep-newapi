@@ -5646,7 +5646,12 @@
     "Legacy metric; first-content timing was not recorded.": "舊版計量，未記錄實際首內容時間。",
     "First upstream event; not first model content.": "上游首事件時間，不代表模型首內容時間。",
     "End-to-end output rate": "端到端輸出速率",
-    "Output tokens / total duration; not model generation speed.": "輸出 Token / 總耗時，不代表模型生成速度。"
+    "Output tokens / total duration; not model generation speed.": "輸出 Token / 總耗時，不代表模型生成速度。",
+    "keys.rateBadge.rpmLabel": "{{rpm}} RPM",
+    "keys.rateBadge.rpmLabelK": "{{rpmK}}K RPM",
+    "keys.rateBadge.channelTooltip": "此分組每分鐘 {{rpm}} 次請求上限（全站共享，與你個人並發獨立）",
+    "keys.rateBadge.tierTooltip": "你個人檔位的同時在飛並發上限",
+    "keys.rateBadge.commercialTooltip": "商業合約檔"
   },
   "Upstream Error Masking": "上游錯誤脫敏",
   "Error Message Masking": "錯誤訊息脫敏",

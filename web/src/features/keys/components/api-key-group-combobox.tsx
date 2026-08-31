@@ -57,28 +57,74 @@ export type ApiKeyGroupOption = {
   desc?: string
   ratio?: number | string
   kind?: ApiKeyGroupKind
+  // R21-A: RPM ceiling for this group + its measurement window, forwarded
+  // from `/api/user/self/groups` (kind=channel gets a shared upstream
+  // ceiling). Optional so an older backend without these fields simply
+  // falls back to the R16-5 label. `rpm=0` means "no ceiling configured"
+  // and the badge is hidden — see GroupKindBadge for the branch.
+  rpm?: number
+  rpmWindowMinutes?: number
 }
 
-// GroupKindBadge renders the namespace hint next to a group name. Kept
-// deliberately quiet (muted pill, no colour coding beyond commercial) —
-// it's a disambiguation aid, not a call to action. `auto` and unknown
-// kinds render nothing: auto already has its own animated framing, and an
-// older backend that omits `kind` should look exactly as it did before.
-// Exported for R17-A component tests that pin the tier/commercial/channel
-// output shape without pulling in the full combobox harness.
-export function GroupKindBadge({ kind }: { kind?: ApiKeyGroupKind }) {
+// GroupKindBadge renders the namespace hint next to a group name. R16-5
+// shipped it as a muted pill for tier / channel and an amber pill for
+// commercial. R21-A repurposes the `channel` branch: instead of the flat
+// word "channel", we now show the concrete "1000 RPM" ceiling (with a K
+// suffix over 10000 to keep the pill compact), because the raw number is
+// the actionable signal a user needs to plan around. Tier stays as
+// "档位/tier" text (the concurrency limit lives on the API 限额 card, per
+// R21-B) and commercial keeps its amber identity signal. `auto` and
+// undefined `kind` still render nothing. Exported for the R17-A / R18
+// tests that pin badge output shape across the four call sites.
+export function GroupKindBadge({
+  kind,
+  rpm,
+}: {
+  kind?: ApiKeyGroupKind
+  rpm?: number
+}) {
   const { t } = useTranslation()
   if (!kind || kind === 'auto') return null
+
+  // R21-A channel branch: skip the badge entirely when the backend hasn't
+  // configured an RPM ceiling. Showing "0 RPM" would read as "you can't
+  // send anything" which is the opposite of the actual meaning ("no
+  // ceiling recorded"). An undefined rpm (older backend) falls into the
+  // same skip so a rolling deploy doesn't briefly paint every channel
+  // group with a misleading zero.
+  if (kind === 'channel') {
+    if (!rpm || rpm <= 0) return null
+    const label =
+      rpm >= 10000
+        ? t('keys.rateBadge.rpmLabelK', { rpmK: Math.round(rpm / 1000) })
+        : t('keys.rateBadge.rpmLabel', { rpm })
+    const tooltip = t('keys.rateBadge.channelTooltip', { rpm })
+    return (
+      <span
+        title={tooltip}
+        className={cn(
+          'shrink-0 rounded px-1.5 py-0.5 text-[10px] leading-none font-medium',
+          'bg-muted text-muted-foreground'
+        )}
+      >
+        {label}
+      </span>
+    )
+  }
 
   const label =
     kind === 'tier'
       ? t('keys.groupKind.tier')
-      : kind === 'commercial'
-        ? t('keys.groupKind.commercial')
-        : t('keys.groupKind.channel')
+      : t('keys.groupKind.commercial')
+
+  const tooltip =
+    kind === 'tier'
+      ? t('keys.rateBadge.tierTooltip')
+      : t('keys.rateBadge.commercialTooltip')
 
   return (
     <span
+      title={tooltip}
       className={cn(
         'shrink-0 rounded px-1.5 py-0.5 text-[10px] leading-none font-medium',
         kind === 'commercial'
@@ -174,7 +220,10 @@ export function ApiKeyGroupCombobox({
               <span className='min-w-0 truncate font-medium'>
                 {selectedOption?.label || placeholder || t('Select a group')}
               </span>
-              <GroupKindBadge kind={selectedOption?.kind} />
+              <GroupKindBadge
+                kind={selectedOption?.kind}
+                rpm={selectedOption?.rpm}
+              />
             </span>
             {selectedOption?.desc && (
               <span className='text-muted-foreground block truncate text-[11px] sm:text-xs'>
@@ -245,7 +294,7 @@ export function ApiKeyGroupCombobox({
                         <span className='truncate font-medium'>
                           {option.label}
                         </span>
-                        <GroupKindBadge kind={option.kind} />
+                        <GroupKindBadge kind={option.kind} rpm={option.rpm} />
                       </span>
                       {option.desc && (
                         <span className='text-muted-foreground block truncate text-xs'>
