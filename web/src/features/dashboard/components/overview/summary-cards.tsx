@@ -19,7 +19,7 @@ For commercial licensing, please contact support@quantumnous.com
 import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { ArrowRight, Flame, ShieldCheck, TrendingDown } from 'lucide-react'
-import { useMemo } from 'react'
+import { useMemo, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { StaggerContainer, StaggerItem } from '@/components/page-transition'
@@ -27,6 +27,7 @@ import { Button } from '@/components/ui/button'
 import { getUserQuotaDates } from '@/features/dashboard/api'
 import { useSummaryCardsConfig } from '@/features/dashboard/hooks/use-dashboard-config'
 import type { QuotaDataItem } from '@/features/dashboard/types'
+import { getMyLimitsUsage, type MyLimitsUsage } from '@/features/tier/api'
 import { useStatus } from '@/hooks/use-status'
 import { getCurrencyLabel, isCurrencyDisplayEnabled } from '@/lib/currency'
 import { formatNumber, formatQuota } from '@/lib/format'
@@ -136,6 +137,47 @@ const HEALTH_CONFIG: Record<
   },
 }
 
+// buildConcurrencyFootnote renders the small "current 3 / 100 concurrent"
+// line under the API-requests card. Three visible outcomes:
+//
+//   usage null / query still pending → return null (the footnote row is
+//     omitted entirely so the card doesn't reserve blank space).
+//   source === "unavailable" → em-dash placeholder. Redis errored so the
+//     backend couldn't read the counter; showing "0 / 100" would misread
+//     as "no traffic" when the true value is unknown. Kept in the same
+//     slot so the card height doesn't jump when the counter comes back.
+//   otherwise (live / idle) → "current <used> / <limit> concurrent".
+//     limit=0 in the backend means unlimited; we still show usage but
+//     drop the /limit half because "3 / unlimited" reads worse than "3".
+//
+// The i18n key `limits.usage.currentlyActive` is the same one R21-B
+// reuses on the Limits card so translators only touch one string.
+function buildConcurrencyFootnote(
+  usage: MyLimitsUsage | null,
+  t: (key: string, opts?: Record<string, unknown>) => string
+): ReactNode {
+  if (!usage) return null
+  if (usage.concurrency_source === 'unavailable') {
+    return (
+      <span className='text-muted-foreground/70 italic'>
+        {t('limits.usage.unavailable')}
+      </span>
+    )
+  }
+  const limitLabel =
+    usage.concurrency_limit > 0
+      ? String(usage.concurrency_limit)
+      : t('Unlimited')
+  return (
+    <span className='tabular-nums'>
+      {t('limits.usage.currentlyActive', {
+        used: usage.concurrency_used,
+        limit: limitLabel,
+      })}
+    </span>
+  )
+}
+
 export function SummaryCards() {
   const { t } = useTranslation()
   const user = useAuthStore((state) => state.auth.user)
@@ -161,6 +203,21 @@ export function SummaryCards() {
         default_time: 'hour',
       }),
     staleTime: 60 * 1000,
+  })
+
+  // R21-C: live concurrency counter for the "API requests" card. Shares
+  // the same query key as R21-B's Limits card so mounting both surfaces
+  // (Dashboard + Profile) only fires one GET. 15s refetch matches the
+  // Limits card cadence; retry: 1 keeps a Redis blip from spamming the
+  // network — the backend already degrades to source="unavailable" so
+  // the second failure is a signal, not an unlucky roll.
+  const limitsUsageQuery = useQuery({
+    queryKey: ['limits-usage'],
+    queryFn: getMyLimitsUsage,
+    refetchInterval: 15_000,
+    refetchOnWindowFocus: true,
+    staleTime: 5_000,
+    retry: 1,
   })
 
   const summaryValues = useMemo(() => {
@@ -226,6 +283,11 @@ export function SummaryCards() {
     runwayDisplay = t('No recent usage')
   }
 
+  const concurrencyFootnote = buildConcurrencyFootnote(
+    limitsUsageQuery.data ?? null,
+    t
+  )
+
   const items = useSummaryCardsConfig({
     ...summaryValues,
     todayUsageDisplay,
@@ -246,6 +308,12 @@ export function SummaryCards() {
           ? sparklineData.usage
           : getSummarySparkline(config.key, sparklineData),
       sparklineVariant: 'line' as const,
+      // R21-C: only the "requests" card carries the concurrency hint.
+      // The other two cards would get "3 / 100 concurrent" too if we
+      // splashed it globally — but concurrency is a request-level metric,
+      // so it lives on the request-count card and reads naturally as a
+      // sub-label of that number.
+      footnote: config.key === 'requests' ? concurrencyFootnote : undefined,
     }
   })
 
@@ -279,6 +347,7 @@ export function SummaryCards() {
                   sparklineVariant={it.sparklineVariant}
                   loading={loading}
                   compactMobile
+                  footnote={it.footnote}
                 />
               </StaggerItem>
             ))}
