@@ -5646,7 +5646,16 @@
     "Legacy metric; first-content timing was not recorded.": "Ancienne mesure ; le temps du premier contenu n’a pas été enregistré.",
     "First upstream event; not first model content.": "Premier événement en amont ; pas le premier contenu du modèle.",
     "End-to-end output rate": "Débit de sortie de bout en bout",
-    "Output tokens / total duration; not model generation speed.": "Tokens de sortie / durée totale ; pas la vitesse de génération du modèle."
+    "Output tokens / total duration; not model generation speed.": "Tokens de sortie / durée totale ; pas la vitesse de génération du modèle.",
+    "Unable to determine": "Impossible à déterminer",
+    "Exit IP address": "Adresse IP de sortie",
+    "If you are already in a supported region, check your network location and try again.": "Si vous êtes déjà dans une région prise en charge, vérifiez la localisation de votre connexion réseau, puis réessayez.",
+    "Service unavailable in this region": "Service indisponible dans cette région",
+    "The TokenSheep website is not available in your current region. Please access it from a supported region.": "Le site TokenSheep n’est pas disponible dans votre région actuelle. Veuillez y accéder depuis une région prise en charge.",
+    "Check access again": "Vérifier à nouveau l’accès",
+    "Current region": "Région actuelle",
+    "Region access information": "Informations sur l’accès régional",
+    "Regional availability": "Disponibilité régionale"
   },
   "Upstream Error Masking": "Upstream Error Masking",
   "Error Message Masking": "Error Message Masking",

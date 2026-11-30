@@ -5651,7 +5651,16 @@
     "keys.rateBadge.rpmLabelK": "{{rpmK}}K RPM",
     "keys.rateBadge.channelTooltip": "This group has a station-wide ceiling of {{rpm}} requests per minute, shared by all users. Independent of your personal concurrency limit.",
     "keys.rateBadge.tierTooltip": "Your tier's personal in-flight concurrency limit.",
-    "keys.rateBadge.commercialTooltip": "Commercial contract tier."
+    "keys.rateBadge.commercialTooltip": "Commercial contract tier.",
+    "Unable to determine": "Unable to determine",
+    "Exit IP address": "Exit IP address",
+    "If you are already in a supported region, check your network location and try again.": "If you are already in a supported region, check your network location and try again.",
+    "Service unavailable in this region": "Service unavailable in this region",
+    "The TokenSheep website is not available in your current region. Please access it from a supported region.": "The TokenSheep website is not available in your current region. Please access it from a supported region.",
+    "Check access again": "Check access again",
+    "Current region": "Current region",
+    "Region access information": "Region access information",
+    "Regional availability": "Regional availability"
   },
   "Upstream Error Masking": "Upstream Error Masking",
   "Error Message Masking": "Error Message Masking",
