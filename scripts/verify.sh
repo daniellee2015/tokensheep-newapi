@@ -21,6 +21,11 @@ case "${LC_ALL:-}" in
   "" | C | POSIX) export LC_ALL=en_US.UTF-8 ;;
 esac
 
+# jsdom workers are memory- and CPU-heavy: the default (ncpu-1) fan-out makes
+# several 5s UI tests time out on a loaded machine. Two stays stable; override
+# with VITEST_MAX_WORKERS when the box is idle.
+export VITEST_MAX_WORKERS="${VITEST_MAX_WORKERS:-2}"
+
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_ROOT"
 
