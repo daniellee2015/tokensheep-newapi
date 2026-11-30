@@ -1,0 +1,38 @@
+# Orca workspace configuration for tokensheep-newapi
+# Docs: per-repo setup hooks for Orca-managed worktrees
+
+setupAgentStartupPolicy: start-immediately
+
+scripts:
+  setup: |
+    set -euo pipefail
+    export PATH="$HOME/.bun/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+
+    # 1. Ensure embedded frontend dist placeholders exist so Go build/test works immediately
+    if [ ! -f "web/dist/index.html" ]; then
+      mkdir -p "web/dist"
+      printf '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Tokensheep API</title></head><body><div id="root">Tokensheep API placeholder</div></body></html>\n' > "web/dist/index.html"
+    fi
+
+    # 2. Copy local gitignored env files from main repo if present and not already in worktree
+    if [ -n "${ORCA_ROOT_PATH:-}" ] && [ -d "$ORCA_ROOT_PATH" ]; then
+      for env_file in .env .env.local; do
+        if [ -f "$ORCA_ROOT_PATH/$env_file" ] && [ ! -f "$env_file" ]; then
+          mkdir -p "$(dirname "$env_file")"
+          cp "$ORCA_ROOT_PATH/$env_file" "$env_file"
+        fi
+      done
+    fi
+
+    # 3. Download Go modules for root and relaykit
+    go mod download
+    if [ -d "relaykit" ] && [ -f "relaykit/go.mod" ]; then
+      (cd relaykit && go mod download)
+    fi
+
+    # 4. Install frontend workspace dependencies with bun
+    if command -v bun >/dev/null 2>&1; then
+      (cd web && bun install --frozen-lockfile)
+    else
+      echo "Warning: bun not found in PATH; skipping frontend dependency install" >&2
+    fi

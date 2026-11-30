@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+# scripts/verify.sh - Full verification suite for tokensheep-newapi
+# Used by dev-pm and worker agents to ensure baseline red-to-green compliance.
+set -euo pipefail
+
+export PATH="$HOME/.bun/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$REPO_ROOT"
+
+MODE="${1:-all}"
+
+echo "=================================================="
+echo " Running tokensheep-newapi verification (mode: $MODE)"
+echo " Repo: $REPO_ROOT"
+echo "=================================================="
+
+# Step 0: Ensure embedded frontend placeholder exists
+if [ ! -f "web/dist/index.html" ]; then
+  echo "--> Ensuring embedded placeholder: web/dist/index.html"
+  mkdir -p "web/dist"
+  printf '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Tokensheep API</title></head><body><div id="root">Tokensheep API placeholder</div></body></html>\n' > "web/dist/index.html"
+fi
+
+verify_backend() {
+  echo ""
+  echo "==> 1. Testing root Go module..."
+  root_module=$(GOWORK=off go list -m)
+  root_packages=$(GOWORK=off go list -e ./... | grep -vxF "$root_module")
+  GOWORK=off go test $root_packages
+
+  echo ""
+  echo "==> 2. Building & testing independent relaykit module..."
+  (
+    cd relaykit
+    GOWORK=off go build ./...
+    GOWORK=off go test ./...
+  )
+
+  echo ""
+  echo "==> 3. Verifying Go binary build..."
+  go build -o /dev/null .
+  echo "Backend tests & build passed cleanly!"
+}
+
+verify_frontend() {
+  echo ""
+  echo "==> 4. Verifying frontend (web/)..."
+  if ! command -v bun >/dev/null 2>&1; then
+    echo "Error: bun not found in PATH." >&2
+    exit 1
+  fi
+
+  (
+    cd web
+    echo "--> Running TypeScript typecheck (tsgo -b)..."
+    bun run typecheck
+
+    if [ "$MODE" != "quick" ]; then
+      echo "--> Running Vitest unit tests..."
+      bun run test
+    else
+      echo "--> Skipping Vitest in quick mode."
+    fi
+  )
+  echo "Frontend checks passed cleanly!"
+}
+
+case "$MODE" in
+  backend|go)
+    verify_backend
+    ;;
+  frontend|web)
+    verify_frontend
+    ;;
+  all|quick)
+    verify_backend
+    verify_frontend
+    ;;
+  *)
+    echo "Usage: $0 [all|quick|backend|frontend]"
+    exit 1
+    ;;
+esac
+
+echo ""
+echo "=================================================="
+echo " All verifications PASSED for tokensheep-newapi!"
+echo "=================================================="
