@@ -1,0 +1,106 @@
+{
+  "id": "2uZQZZfuoHIXExwju00021K4t",
+  "type": "http",
+  "status": "finished",
+  "createdAt": "2026-10-15T19:03:55.380Z",
+  "updatedAt": "2026-10-15T19:03:57.079Z",
+  "target": "api.tokensheep.fun",
+  "probesCount": 1,
+  "locations": [
+    {
+      "country": "CN"
+    }
+  ],
+  "measurementOptions": {
+    "request": {
+      "method": "GET",
+      "path": "/v1/models"
+    }
+  },
+  "results": [
+    {
+      "probe": {
+        "continent": "AS",
+        "region": "Eastern Asia",
+        "country": "CN",
+        "state": null,
+        "city": "Shenzhen",
+        "asn": 37963,
+        "longitude": 114.07,
+        "latitude": 22.55,
+        "network": "Hangzhou Alibaba Advertising",
+        "tags": [
+          "datacenter-network"
+        ],
+        "resolvers": [
+          "private",
+          "private"
+        ]
+      },
+      "result": {
+        "status": "finished",
+        "resolvedAddress": "104.21.52.173",
+        "headers": {
+          "date": "Thu, 15 Oct 2026 19:03:56 GMT",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "124",
+          "connection": "close",
+          "access-control-allow-headers": "Content-Type,X-Api-Key,Authorization,Anthropic-Version,Anthropic-Beta,Anthropic-Dangerous-Direct-Browser-Access",
+          "access-control-allow-methods": "GET,HEAD,POST,PUT,DELETE,OPTIONS,PATCH",
+          "access-control-allow-origin": "*",
+          "access-control-expose-headers": "*",
+          "access-control-max-age": "86400",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "referrer-policy": "strict-origin-when-cross-origin",
+          "request-id": "req_011ohzGUVaMBGbXjx5MvMHcT8bg",
+          "strict-transport-security": "max-age=31536000; includeSubDomains",
+          "x-content-type-options": "nosniff",
+          "cf-cache-status": "DYNAMIC",
+          "server-timing": [
+            "cfCacheStatus;desc=\"DYNAMIC\"",
+            "cfEdge;dur=33,cfOrigin;dur=282"
+          ],
+          "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=TOv0G093lhhI8BJu%2FHoWdpKaPZQXve1Pg%2BTkX1DXGA9Lnbk1utGUJfdwJetai%2Bwkk5ajB1DpoK5wjtB0%2BOJLEmW7c7pv0z2QEqVGQwzM1ozA%2BdkXU1S1Ez7hM4m13HiSQp6qbQU%3D\"}]}",
+          "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+          "server": "cloudflare",
+          "cf-ray": "a4b116322eae9721-AMS"
+        },
+        "rawHeaders": "Date: Thu, 15 Oct 2026 19:03:56 GMT\nContent-Type: application/json; charset=utf-8\nContent-Length: 124\nConnection: close\naccess-control-allow-headers: Content-Type,X-Api-Key,Authorization,Anthropic-Version,Anthropic-Beta,Anthropic-Dangerous-Direct-Browser-Access\naccess-control-allow-methods: GET,HEAD,POST,PUT,DELETE,OPTIONS,PATCH\naccess-control-allow-origin: *\naccess-control-expose-headers: *\naccess-control-max-age: 86400\nalt-svc: h3=\":443\"; ma=86400\nreferrer-policy: strict-origin-when-cross-origin\nrequest-id: req_011ohzGUVaMBGbXjx5MvMHcT8bg\nstrict-transport-security: max-age=31536000; includeSubDomains\nx-content-type-options: nosniff\ncf-cache-status: DYNAMIC\nServer-Timing: cfCacheStatus;desc=\"DYNAMIC\"\nServer-Timing: cfEdge;dur=33,cfOrigin;dur=282\nReport-To: {\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=TOv0G093lhhI8BJu%2FHoWdpKaPZQXve1Pg%2BTkX1DXGA9Lnbk1utGUJfdwJetai%2Bwkk5ajB1DpoK5wjtB0%2BOJLEmW7c7pv0z2QEqVGQwzM1ozA%2BdkXU1S1Ez7hM4m13HiSQp6qbQU%3D\"}]}\nNel: {\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}\nServer: cloudflare\nCF-RAY: a4b116322eae9721-AMS",
+        "rawBody": "{\"error\":{\"code\":\"\",\"message\":\"Invalid token (request id: 202610151903567803740508268d9d6GsNoFtRH)\",\"type\":\"new_api_error\"}}",
+        "rawOutput": "HTTP/1.1 401\nDate: Thu, 15 Oct 2026 19:03:56 GMT\nContent-Type: application/json; charset=utf-8\nContent-Length: 124\nConnection: close\naccess-control-allow-headers: Content-Type,X-Api-Key,Authorization,Anthropic-Version,Anthropic-Beta,Anthropic-Dangerous-Direct-Browser-Access\naccess-control-allow-methods: GET,HEAD,POST,PUT,DELETE,OPTIONS,PATCH\naccess-control-allow-origin: *\naccess-control-expose-headers: *\naccess-control-max-age: 86400\nalt-svc: h3=\":443\"; ma=86400\nreferrer-policy: strict-origin-when-cross-origin\nrequest-id: req_011ohzGUVaMBGbXjx5MvMHcT8bg\nstrict-transport-security: max-age=31536000; includeSubDomains\nx-content-type-options: nosniff\ncf-cache-status: DYNAMIC\nServer-Timing: cfCacheStatus;desc=\"DYNAMIC\"\nServer-Timing: cfEdge;dur=33,cfOrigin;dur=282\nReport-To: {\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=TOv0G093lhhI8BJu%2FHoWdpKaPZQXve1Pg%2BTkX1DXGA9Lnbk1utGUJfdwJetai%2Bwkk5ajB1DpoK5wjtB0%2BOJLEmW7c7pv0z2QEqVGQwzM1ozA%2BdkXU1S1Ez7hM4m13HiSQp6qbQU%3D\"}]}\nNel: {\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}\nServer: cloudflare\nCF-RAY: a4b116322eae9721-AMS\n\n{\"error\":{\"code\":\"\",\"message\":\"Invalid token (request id: 202610151903567803740508268d9d6GsNoFtRH)\",\"type\":\"new_api_error\"}}",
+        "truncated": false,
+        "statusCode": 401,
+        "statusCodeName": "Unauthorized",
+        "timings": {
+          "total": 1272,
+          "dns": 242,
+          "tcp": 229,
+          "tls": 251,
+          "firstByte": 550,
+          "download": 0
+        },
+        "tls": {
+          "authorized": true,
+          "protocol": "TLSv1.3",
+          "cipherName": "TLS_AES_256_GCM_SHA384",
+          "createdAt": "2026-09-01T20:36:05.000Z",
+          "expiresAt": "2026-11-30T21:35:40.000Z",
+          "issuer": {
+            "C": "US",
+            "O": "Google Trust Services",
+            "CN": "WE1"
+          },
+          "subject": {
+            "CN": "tokensheep.fun",
+            "alt": "DNS:tokensheep.fun, DNS:*.tokensheep.fun"
+          },
+          "keyType": "EC",
+          "keyBits": 256,
+          "serialNumber": "54:3A:FD:72:43:EF:06:AE:0E:EC:79:FD:04:A7:BA:E3",
+          "fingerprint256": "20:97:82:C3:9A:97:EA:3C:EB:18:41:74:99:D0:9D:F8:64:F9:F2:7D:3F:CB:66:B1:6A:04:6A:3D:C0:90:CC:A3",
+          "publicKey": "04:55:96:C5:B4:AB:FD:92:95:CD:32:12:AC:B0:86:63:5B:34:59:F5:C6:25:70:ED:50:FE:81:67:06:73:8F:97:AA:81:C1:CF:A0:EB:60:6C:FB:B6:D9:4E:C4:61:79:6B:50:E0:CB:72:9F:52:89:29:79:09:E4:C8:A3:E2:C9:2D:9C"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "id": "2VoqGGWnFmCUl6K7x00021K4t",
+  "type": "http",
+  "status": "finished",
+  "createdAt": "2026-10-15T19:03:55.376Z",
+  "updatedAt": "2026-10-15T19:03:57.173Z",
+  "target": "direct.tokensheep.fun",
+  "probesCount": 1,
+  "locations": [
+    {
+      "country": "CN"
+    }
+  ],
+  "measurementOptions": {
+    "request": {
+      "method": "GET",
+      "path": "/v1/models"
+    }
+  },
+  "results": [
+    {
+      "probe": {
+        "continent": "AS",
+        "region": "Eastern Asia",
+        "country": "CN",
+        "state": null,
+        "city": "Shenzhen",
+        "asn": 37963,
+        "longitude": 114.07,
+        "latitude": 22.55,
+        "network": "Hangzhou Alibaba Advertising",
+        "tags": [
+          "datacenter-network",
+          "u-yanranxiaoxi"
+        ],
+        "resolvers": [
+          "private",
+          "private"
+        ]
+      },
+      "result": {
+        "status": "finished",
+        "resolvedAddress": "159.195.15.22",
+        "headers": {
+          "access-control-allow-headers": "Content-Type,X-Api-Key,Authorization,Anthropic-Version,Anthropic-Beta,Anthropic-Dangerous-Direct-Browser-Access",
+          "access-control-allow-methods": "GET,HEAD,POST,PUT,DELETE,OPTIONS,PATCH",
+          "access-control-allow-origin": "*",
+          "access-control-expose-headers": "*",
+          "access-control-max-age": "86400",
+          "alt-svc": "h3=\":443\"; ma=2592000",
+          "content-length": "124",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Thu, 15 Oct 2026 19:03:56 GMT",
+          "referrer-policy": "strict-origin-when-cross-origin",
+          "request-id": "req_0112qJ1egmzzyunmM2aQ1uamitm",
+          "strict-transport-security": "max-age=31536000; includeSubDomains",
+          "x-content-type-options": "nosniff",
+          "connection": "close"
+        },
+        "rawHeaders": "Access-Control-Allow-Headers: Content-Type,X-Api-Key,Authorization,Anthropic-Version,Anthropic-Beta,Anthropic-Dangerous-Direct-Browser-Access\nAccess-Control-Allow-Methods: GET,HEAD,POST,PUT,DELETE,OPTIONS,PATCH\nAccess-Control-Allow-Origin: *\nAccess-Control-Expose-Headers: *\nAccess-Control-Max-Age: 86400\nAlt-Svc: h3=\":443\"; ma=2592000\nContent-Length: 124\nContent-Type: application/json; charset=utf-8\nDate: Thu, 15 Oct 2026 19:03:56 GMT\nReferrer-Policy: strict-origin-when-cross-origin\nRequest-Id: req_0112qJ1egmzzyunmM2aQ1uamitm\nStrict-Transport-Security: max-age=31536000; includeSubDomains\nX-Content-Type-Options: nosniff\nConnection: close",
+        "rawBody": "{\"error\":{\"code\":\"\",\"message\":\"Invalid token (request id: 202610151903569362093798268d9d6uU24fC6B)\",\"type\":\"new_api_error\"}}",
+        "rawOutput": "HTTP/1.1 401\nAccess-Control-Allow-Headers: Content-Type,X-Api-Key,Authorization,Anthropic-Version,Anthropic-Beta,Anthropic-Dangerous-Direct-Browser-Access\nAccess-Control-Allow-Methods: GET,HEAD,POST,PUT,DELETE,OPTIONS,PATCH\nAccess-Control-Allow-Origin: *\nAccess-Control-Expose-Headers: *\nAccess-Control-Max-Age: 86400\nAlt-Svc: h3=\":443\"; ma=2592000\nContent-Length: 124\nContent-Type: application/json; charset=utf-8\nDate: Thu, 15 Oct 2026 19:03:56 GMT\nReferrer-Policy: strict-origin-when-cross-origin\nRequest-Id: req_0112qJ1egmzzyunmM2aQ1uamitm\nStrict-Transport-Security: max-age=31536000; includeSubDomains\nX-Content-Type-Options: nosniff\nConnection: close\n\n{\"error\":{\"code\":\"\",\"message\":\"Invalid token (request id: 202610151903569362093798268d9d6uU24fC6B)\",\"type\":\"new_api_error\"}}",
+        "truncated": false,
+        "statusCode": 401,
+        "statusCodeName": "Unauthorized",
+        "timings": {
+          "total": 1381,
+          "dns": 679,
+          "tcp": 231,
+          "tls": 238,
+          "firstByte": 232,
+          "download": 1
+        },
+        "tls": {
+          "authorized": true,
+          "protocol": "TLSv1.3",
+          "cipherName": "TLS_AES_128_GCM_SHA256",
+          "createdAt": "2026-10-15T16:48:16.000Z",
+          "expiresAt": "2027-01-13T16:48:15.000Z",
+          "issuer": {
+            "C": "US",
+            "O": "Let's Encrypt",
+            "CN": "YE2"
+          },
+          "subject": {
+            "CN": "direct.tokensheep.fun",
+            "alt": "DNS:direct.tokensheep.fun"
+          },
+          "keyType": "EC",
+          "keyBits": 256,
+          "serialNumber": "05:6A:D7:5C:2F:46:1C:24:30:8F:0E:E4:4E:71:40:1D:DC:13",
+          "fingerprint256": "DE:69:73:BA:CD:95:2B:6B:B7:A1:2A:AA:44:59:D2:C4:52:3F:81:3B:C4:C1:33:80:74:C0:0F:5C:07:79:D0:BE",
+          "publicKey": "04:BA:61:96:DB:AE:58:2E:44:0C:60:8E:5E:D1:E3:C5:21:23:A4:95:69:85:A9:63:9F:A6:C7:7F:D4:73:B3:39:CB:A0:3E:53:EF:D9:CE:83:80:45:4B:1F:B1:08:33:79:44:34:43:BA:30:18:5E:36:14:FE:BE:A6:66:D1:6F:48:1E"
+        }
+      }
+    }
+  ]
+}

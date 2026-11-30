@@ -1,0 +1,105 @@
+{
+  "id": "2N68v1HR4LfTOW6VY00021K4t",
+  "type": "http",
+  "status": "finished",
+  "createdAt": "2026-10-15T19:03:55.380Z",
+  "updatedAt": "2026-10-15T19:04:04.696Z",
+  "target": "free.tokensheep.fun",
+  "probesCount": 1,
+  "locations": [
+    {
+      "country": "US"
+    }
+  ],
+  "measurementOptions": {
+    "request": {
+      "method": "GET",
+      "path": "/sign-in?region-i18n=20261016"
+    }
+  },
+  "results": [
+    {
+      "probe": {
+        "continent": "NA",
+        "region": "Northern America",
+        "country": "US",
+        "state": "NY",
+        "city": "Buffalo",
+        "asn": 36352,
+        "longitude": -78.88,
+        "latitude": 42.89,
+        "network": "HostPapa",
+        "tags": [
+          "datacenter-network",
+          "u-SunsetMkt:c3a80403-c469-430c-8e1f-e2176180"
+        ],
+        "resolvers": [
+          "private"
+        ]
+      },
+      "result": {
+        "status": "finished",
+        "resolvedAddress": "104.21.52.173",
+        "headers": {
+          "date": "Thu, 15 Oct 2026 19:04:02 GMT",
+          "content-type": "text/html; charset=utf-8",
+          "transfer-encoding": "chunked",
+          "connection": "close",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-cache",
+          "cache-version": "b688f2fb5be447c25e5aa3bd063087a83db32a288bf6a4f35f2d8db310e40b14",
+          "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+          "request-id": "req_011z0dOUeW6KmG5UzhQ7mWVWbz4",
+          "vary": "Accept-Encoding",
+          "via": "1.1 Caddy",
+          "x-new-api-version": "20261016-gemini-group-ui",
+          "x-oneapi-request-id": "202610151904027287058788268d9d6Tv4lOokT",
+          "cf-cache-status": "DYNAMIC",
+          "server-timing": [
+            "cfCacheStatus;desc=\"DYNAMIC\"",
+            "cfEdge;dur=38,cfOrigin;dur=331"
+          ],
+          "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=WSamWfmY0HVpkN8EMdl%2FiwCju%2FkFr9D9xFqUfey6Fr8fdnJuWiAqNfqaT%2Bd4t%2B3rlER8HkFmp%2BlurTDclKIZgxqoGvEWghfA0H69hbRKV0YtuZALVfLkn7YCQsl8F%2F3kNADtN3bR\"}]}",
+          "content-encoding": "br",
+          "server": "cloudflare",
+          "cf-ray": "a4b116571a302470-MAD"
+        },
+        "rawHeaders": "Date: Thu, 15 Oct 2026 19:04:02 GMT\nContent-Type: text/html; charset=utf-8\nTransfer-Encoding: chunked\nConnection: close\nalt-svc: h3=\":443\"; ma=86400\nCache-Control: no-cache\ncache-version: b688f2fb5be447c25e5aa3bd063087a83db32a288bf6a4f35f2d8db310e40b14\nNel: {\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}\nrequest-id: req_011z0dOUeW6KmG5UzhQ7mWVWbz4\nvary: Accept-Encoding\nvia: 1.1 Caddy\nx-new-api-version: 20261016-gemini-group-ui\nx-oneapi-request-id: 202610151904027287058788268d9d6Tv4lOokT\ncf-cache-status: DYNAMIC\nServer-Timing: cfCacheStatus;desc=\"DYNAMIC\"\nServer-Timing: cfEdge;dur=38,cfOrigin;dur=331\nReport-To: {\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=WSamWfmY0HVpkN8EMdl%2FiwCju%2FkFr9D9xFqUfey6Fr8fdnJuWiAqNfqaT%2Bd4t%2B3rlER8HkFmp%2BlurTDclKIZgxqoGvEWghfA0H69hbRKV0YtuZALVfLkn7YCQsl8F%2F3kNADtN3bR\"}]}\nContent-Encoding: br\nServer: cloudflare\nCF-RAY: a4b116571a302470-MAD",
+        "rawBody": "<!doctype html>\n<html lang=\"zh-CN\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <meta name=\"google\" content=\"notranslate\" />\n\n    <!-- Primary favicon (SVG, no-text, adapts to light/dark via media) -->\n    <link\n      rel=\"icon\"\n      type=\"image/svg+xml\"\n      href=\"/favicon.svg\"\n      media=\"(prefers-color-scheme: light)\"\n    />\n    <link\n      rel=\"icon\"\n      type=\"image/svg+xml\"\n      href=\"/favicon-dark.svg\"\n      media=\"(prefers-color-scheme: dark)\"\n    />\n    <!-- Universal SVG fallback for browsers that ignore media queries -->\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <!-- Apple touch icon -->\n    <link rel=\"apple-touch-icon\" href=\"/favicon.svg\" />\n    <!-- Mask icon for Safari pinned tabs -->\n    <link rel=\"mask-icon\" href=\"/favicon.svg\" color=\"#191919\" />\n\n    <!-- Primary Meta Tags. Values here are the crawler-visible defaults\n         (Chinese); useHeadI18n() rewrites them client-side when a real\n         user switches language. -->\n    <title>TokenSheep · 羊毛公益站 — 免费 AI API 全球统一网关</title>\n    <meta name=\"title\" content=\"TokenSheep · 羊毛公益站 — 免费 AI API 全球统一网关\" />\n    <meta\n      name=\"description\"\n      content=\"TokenSheep · 羊毛公益站 — 免费 AI API 全球统一网关。一手 token · 满血上下文 · 不套娃 · 不截断。OpenAI · Claude · Gemini · Grok · DeepSeek · Qwen 一站接入,基础档永久免费。\"\n    />\n    <meta\n      name=\"keywords\"\n      content=\"TokenSheep, 羊毛公益站, 免费 AI API, LLM 网关, ChatGPT API, Claude API, Gemini API, Grok API, DeepSeek API, Qwen API, OpenAI 中转, 公益 API\"\n    />\n    <meta name=\"author\" content=\"TokenSheep\" />\n    <meta name=\"theme-color\" content=\"#191919\" media=\"(prefers-color-scheme: light)\" />\n    <meta name=\"theme-color\" content=\"#f5f5f5\" media=\"(prefers-color-scheme: dark)\" />\n    <meta name=\"color-scheme\" content=\"light dark\" />\n    <link rel=\"canonical\" href=\"https://free.tokensheep.fun/\" />\n\n    <!-- Open Graph / Facebook / share cards -->\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"TokenSheep\" />\n    <meta property=\"og:url\" content=\"https://free.tokensheep.fun/\" />\n    <meta property=\"og:title\" content=\"TokenSheep · 羊毛公益站 — 免费 AI API 全球统一网关\" />\n    <meta\n      property=\"og:description\"\n      content=\"一手 token · 满血上下文 · 不套娃 · 不截断。OpenAI · Claude · Gemini · Grok · DeepSeek · Qwen 一站接入,基础档永久免费。\"\n    />\n    <meta property=\"og:image\" content=\"https://free.tokensheep.fun/tokensheep-logo.svg\" />\n    <meta property=\"og:image:alt\" content=\"TokenSheep logo\" />\n    <meta property=\"og:locale\" content=\"zh_CN\" />\n    <meta property=\"og:locale:alternate\" content=\"en_US\" />\n    <link rel=\"alternate\" hreflang=\"zh-CN\" href=\"https://free.tokensheep.fun/\" />\n    <link rel=\"alternate\" hreflang=\"en\" href=\"https://free.tokensheep.fun/\" />\n    <link rel=\"alternate\" hreflang=\"x-default\" href=\"https://free.tokensheep.fun/\" />\n\n    <!-- Twitter Card -->\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"TokenSheep · 羊毛公益站 — 免费 AI API 全球统一网关\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"一手 token · 满血上下文 · 不套娃 · 不截断。OpenAI · Claude · Gemini · Grok · DeepSeek · Qwen 一站接入。\"\n    />\n    <meta name=\"twitter:image\" content=\"https://free.tokensheep.fun/tokensheep-logo.svg\" />\n\n    <!-- Robots -->\n    <meta name=\"robots\" content=\"index, follow, max-image-preview:large\" />\n    <!--Umami QuantumNous-->\n    <!--Google Analytics QuantumNous-->\n  <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\"><link rel=\"alternate icon\" href=\"/favicon.ico\"><script defer src=\"/static/js/vendor-ui-primitives.b17b3046c5.js\"></script><script defer src=\"/static/js/vendor-tanstack.74c48f25c5.js\"></script><script defer src=\"/static/js/lib-react.064bab1680.js\"></script><script defer src=\"/static/js/4590.91e71b4113.js\"></script><script defer src=\"/static/js/index.222fa3ff26.js\"></script><link href=\"/static/css/4590.10e003a7e2.css\" rel=\"stylesheet\"><link href=\"/static/css/index.5fd4b457c1.css\" rel=\"stylesheet\"></head>\n\n  <body>\n    <div id=\"root\" translate=\"no\" class=\"notranslate\"></div>\n  <script type=\"module\" src=\"https://static.cloudflareinsights.com/beacon.min.js/v4bc70e2c01a94c73b74392e4234840661791215815920\" integrity=\"sha512-L0ha0OXavK/8okipN9F8BtP84dg9DUhPERbBXzwI6dgTA55d2+yweo3pn5CSFYs45/r8md2+xvUPtTdvTNRfjA==\" data-cf-beacon='{\"version\":\"2024.11.0\",\"token\":\"b371a9495e254d47ab52a978fc170bfb\",\"r\":1,\"spa\":2}' crossorigin=\"anonymous\"></script>\n<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'a4b116571a302470',t:'MTc5MjA5MTA0Mg=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);\";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>\n</html>\n",
+        "rawOutput": "HTTP/1.1 200\nDate: Thu, 15 Oct 2026 19:04:02 GMT\nContent-Type: text/html; charset=utf-8\nTransfer-Encoding: chunked\nConnection: close\nalt-svc: h3=\":443\"; ma=86400\nCache-Control: no-cache\ncache-version: b688f2fb5be447c25e5aa3bd063087a83db32a288bf6a4f35f2d8db310e40b14\nNel: {\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}\nrequest-id: req_011z0dOUeW6KmG5UzhQ7mWVWbz4\nvary: Accept-Encoding\nvia: 1.1 Caddy\nx-new-api-version: 20261016-gemini-group-ui\nx-oneapi-request-id: 202610151904027287058788268d9d6Tv4lOokT\ncf-cache-status: DYNAMIC\nServer-Timing: cfCacheStatus;desc=\"DYNAMIC\"\nServer-Timing: cfEdge;dur=38,cfOrigin;dur=331\nReport-To: {\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=WSamWfmY0HVpkN8EMdl%2FiwCju%2FkFr9D9xFqUfey6Fr8fdnJuWiAqNfqaT%2Bd4t%2B3rlER8HkFmp%2BlurTDclKIZgxqoGvEWghfA0H69hbRKV0YtuZALVfLkn7YCQsl8F%2F3kNADtN3bR\"}]}\nContent-Encoding: br\nServer: cloudflare\nCF-RAY: a4b116571a302470-MAD\n\n<!doctype html>\n<html lang=\"zh-CN\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <meta name=\"google\" content=\"notranslate\" />\n\n    <!-- Primary favicon (SVG, no-text, adapts to light/dark via media) -->\n    <link\n      rel=\"icon\"\n      type=\"image/svg+xml\"\n      href=\"/favicon.svg\"\n      media=\"(prefers-color-scheme: light)\"\n    />\n    <link\n      rel=\"icon\"\n      type=\"image/svg+xml\"\n      href=\"/favicon-dark.svg\"\n      media=\"(prefers-color-scheme: dark)\"\n    />\n    <!-- Universal SVG fallback for browsers that ignore media queries -->\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <!-- Apple touch icon -->\n    <link rel=\"apple-touch-icon\" href=\"/favicon.svg\" />\n    <!-- Mask icon for Safari pinned tabs -->\n    <link rel=\"mask-icon\" href=\"/favicon.svg\" color=\"#191919\" />\n\n    <!-- Primary Meta Tags. Values here are the crawler-visible defaults\n         (Chinese); useHeadI18n() rewrites them client-side when a real\n         user switches language. -->\n    <title>TokenSheep · 羊毛公益站 — 免费 AI API 全球统一网关</title>\n    <meta name=\"title\" content=\"TokenSheep · 羊毛公益站 — 免费 AI API 全球统一网关\" />\n    <meta\n      name=\"description\"\n      content=\"TokenSheep · 羊毛公益站 — 免费 AI API 全球统一网关。一手 token · 满血上下文 · 不套娃 · 不截断。OpenAI · Claude · Gemini · Grok · DeepSeek · Qwen 一站接入,基础档永久免费。\"\n    />\n    <meta\n      name=\"keywords\"\n      content=\"TokenSheep, 羊毛公益站, 免费 AI API, LLM 网关, ChatGPT API, Claude API, Gemini API, Grok API, DeepSeek API, Qwen API, OpenAI 中转, 公益 API\"\n    />\n    <meta name=\"author\" content=\"TokenSheep\" />\n    <meta name=\"theme-color\" content=\"#191919\" media=\"(prefers-color-scheme: light)\" />\n    <meta name=\"theme-color\" content=\"#f5f5f5\" media=\"(prefers-color-scheme: dark)\" />\n    <meta name=\"color-scheme\" content=\"light dark\" />\n    <link rel=\"canonical\" href=\"https://free.tokensheep.fun/\" />\n\n    <!-- Open Graph / Facebook / share cards -->\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"TokenSheep\" />\n    <meta property=\"og:url\" content=\"https://free.tokensheep.fun/\" />\n    <meta property=\"og:title\" content=\"TokenSheep · 羊毛公益站 — 免费 AI API 全球统一网关\" />\n    <meta\n      property=\"og:description\"\n      content=\"一手 token · 满血上下文 · 不套娃 · 不截断。OpenAI · Claude · Gemini · Grok · DeepSeek · Qwen 一站接入,基础档永久免费。\"\n    />\n    <meta property=\"og:image\" content=\"https://free.tokensheep.fun/tokensheep-logo.svg\" />\n    <meta property=\"og:image:alt\" content=\"TokenSheep logo\" />\n    <meta property=\"og:locale\" content=\"zh_CN\" />\n    <meta property=\"og:locale:alternate\" content=\"en_US\" />\n    <link rel=\"alternate\" hreflang=\"zh-CN\" href=\"https://free.tokensheep.fun/\" />\n    <link rel=\"alternate\" hreflang=\"en\" href=\"https://free.tokensheep.fun/\" />\n    <link rel=\"alternate\" hreflang=\"x-default\" href=\"https://free.tokensheep.fun/\" />\n\n    <!-- Twitter Card -->\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"TokenSheep · 羊毛公益站 — 免费 AI API 全球统一网关\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"一手 token · 满血上下文 · 不套娃 · 不截断。OpenAI · Claude · Gemini · Grok · DeepSeek · Qwen 一站接入。\"\n    />\n    <meta name=\"twitter:image\" content=\"https://free.tokensheep.fun/tokensheep-logo.svg\" />\n\n    <!-- Robots -->\n    <meta name=\"robots\" content=\"index, follow, max-image-preview:large\" />\n    <!--Umami QuantumNous-->\n    <!--Google Analytics QuantumNous-->\n  <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\"><link rel=\"alternate icon\" href=\"/favicon.ico\"><script defer src=\"/static/js/vendor-ui-primitives.b17b3046c5.js\"></script><script defer src=\"/static/js/vendor-tanstack.74c48f25c5.js\"></script><script defer src=\"/static/js/lib-react.064bab1680.js\"></script><script defer src=\"/static/js/4590.91e71b4113.js\"></script><script defer src=\"/static/js/index.222fa3ff26.js\"></script><link href=\"/static/css/4590.10e003a7e2.css\" rel=\"stylesheet\"><link href=\"/static/css/index.5fd4b457c1.css\" rel=\"stylesheet\"></head>\n\n  <body>\n    <div id=\"root\" translate=\"no\" class=\"notranslate\"></div>\n  <script type=\"module\" src=\"https://static.cloudflareinsights.com/beacon.min.js/v4bc70e2c01a94c73b74392e4234840661791215815920\" integrity=\"sha512-L0ha0OXavK/8okipN9F8BtP84dg9DUhPERbBXzwI6dgTA55d2+yweo3pn5CSFYs45/r8md2+xvUPtTdvTNRfjA==\" data-cf-beacon='{\"version\":\"2024.11.0\",\"token\":\"b371a9495e254d47ab52a978fc170bfb\",\"r\":1,\"spa\":2}' crossorigin=\"anonymous\"></script>\n<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'a4b116571a302470',t:'MTc5MjA5MTA0Mg=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);\";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>\n</html>\n",
+        "truncated": false,
+        "statusCode": 200,
+        "statusCodeName": "OK",
+        "timings": {
+          "total": 9175,
+          "dns": 41,
+          "tcp": 133,
+          "tls": 6719,
+          "firstByte": 560,
+          "download": 1722
+        },
+        "tls": {
+          "authorized": true,
+          "protocol": "TLSv1.3",
+          "cipherName": "TLS_AES_256_GCM_SHA384",
+          "createdAt": "2026-09-01T20:36:05.000Z",
+          "expiresAt": "2026-11-30T21:35:40.000Z",
+          "issuer": {
+            "C": "US",
+            "O": "Google Trust Services",
+            "CN": "WE1"
+          },
+          "subject": {
+            "CN": "tokensheep.fun",
+            "alt": "DNS:tokensheep.fun, DNS:*.tokensheep.fun"
+          },
+          "keyType": "EC",
+          "keyBits": 256,
+          "serialNumber": "54:3A:FD:72:43:EF:06:AE:0E:EC:79:FD:04:A7:BA:E3",
+          "fingerprint256": "20:97:82:C3:9A:97:EA:3C:EB:18:41:74:99:D0:9D:F8:64:F9:F2:7D:3F:CB:66:B1:6A:04:6A:3D:C0:90:CC:A3",
+          "publicKey": "04:55:96:C5:B4:AB:FD:92:95:CD:32:12:AC:B0:86:63:5B:34:59:F5:C6:25:70:ED:50:FE:81:67:06:73:8F:97:AA:81:C1:CF:A0:EB:60:6C:FB:B6:D9:4E:C4:61:79:6B:50:E0:CB:72:9F:52:89:29:79:09:E4:C8:A3:E2:C9:2D:9C"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "id": "2UKVeslybIXUObG1J00021K4F",
+  "type": "http",
+  "status": "finished",
+  "createdAt": "2026-10-15T18:23:06.518Z",
+  "updatedAt": "2026-10-15T18:23:08.141Z",
+  "target": "free.tokensheep.fun",
+  "limit": 3,
+  "probesCount": 3,
+  "locations": [
+    {
+      "country": "CN"
+    }
+  ],
+  "measurementOptions": {
+    "request": {
+      "method": "GET",
+      "path": "/?region-page=20261016"
+    }
+  },
+  "results": [
+    {
+      "probe": {
+        "continent": "AS",
+        "region": "Eastern Asia",
+        "country": "CN",
+        "state": null,
+        "city": "Beijing",
+        "asn": 45090,
+        "longitude": 116.4,
+        "latitude": 39.91,
+        "network": "Shenzhen Tencent Computer Systems Company",
+        "tags": [
+          "datacenter-network"
+        ],
+        "resolvers": [
+          "1.1.1.1",
+          "8.8.8.8"
+        ]
+      },
+      "result": {
+        "status": "finished",
+        "resolvedAddress": "104.21.52.173",
+        "headers": {
+          "date": "Thu, 15 Oct 2026 18:23:07 GMT",
+          "content-type": "text/html; charset=utf-8",
+          "transfer-encoding": "chunked",
+          "connection": "close",
+          "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=U1YsDYLxNf8dam4kIl65qc6blL70QB31HH8HI9%2FYmOtvwChy1cIqnnTaq5z2dHug72Rq5aW93R0Ej2qcX7CldqpH6qYdYowCQCbmHm6iBuOdGDxswgw45uLfFRlSHu13v7Z%2BpSqo\"}]}",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-store",
+          "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+          "last-modified": "Thu, 15 Oct 2026 18:22:22 GMT",
+          "server": "cloudflare",
+          "vary": "Accept-Encoding",
+          "x-content-type-options": "nosniff",
+          "cf-cache-status": "DYNAMIC",
+          "server-timing": [
+            "cfCacheStatus;desc=\"DYNAMIC\"",
+            "cfEdge;dur=37,cfOrigin;dur=300"
+          ],
+          "content-encoding": "br",
+          "cf-ray": "a4b0da670a32c200-AMS"
+        },
+        "rawHeaders": "Date: Thu, 15 Oct 2026 18:23:07 GMT\nContent-Type: text/html; charset=utf-8\nTransfer-Encoding: chunked\nConnection: close\nReport-To: {\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=U1YsDYLxNf8dam4kIl65qc6blL70QB31HH8HI9%2FYmOtvwChy1cIqnnTaq5z2dHug72Rq5aW93R0Ej2qcX7CldqpH6qYdYowCQCbmHm6iBuOdGDxswgw45uLfFRlSHu13v7Z%2BpSqo\"}]}\nalt-svc: h3=\":443\"; ma=86400\nCache-Control: no-store\nNel: {\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}\nlast-modified: Thu, 15 Oct 2026 18:22:22 GMT\nServer: cloudflare\nvary: Accept-Encoding\nx-content-type-options: nosniff\ncf-cache-status: DYNAMIC\nServer-Timing: cfCacheStatus;desc=\"DYNAMIC\"\nServer-Timing: cfEdge;dur=37,cfOrigin;dur=300\nContent-Encoding: br\nCF-RAY: a4b0da670a32c200-AMS",
+        "rawBody": "<!doctype html>\n<html lang=\"zh-CN\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<meta name=\"robots\" content=\"noindex,nofollow\">\n<title>此地区暂不提供服务 · TokenSheep</title>\n<style>\n:root{color-scheme:light;font-family:Inter,-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif;color:#182d2a;background:#f7f9f6}*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:32px 20px}main{width:100%;max-width:620px}.brand{font-size:21px;font-weight:700;letter-spacing:-.6px;display:flex;align-items:center;gap:12px}.mark{width:36px;height:36px;border-radius:12px;background:#214f43;color:white;display:grid;place-items:center;font-size:22px}.card{margin-top:32px;padding:40px;background:#fff;border:1px solid #e2e8e1;border-radius:24px;box-shadow:0 12px 48px #244a3510}.eyebrow{font-size:11px;letter-spacing:2px;color:#527365;font-weight:600}h1{font-size:clamp(25px,5vw,32px);line-height:1.4;margin:18px 0 22px;letter-spacing:-.6px}p{font-size:15px;line-height:1.9;color:#57645f;margin:12px 0}.note{padding:17px 20px;background:#f4f7f3;border-radius:12px;margin:24px 0}.en{border-top:1px solid #e9ede7;padding-top:24px;margin-top:28px;font-size:13px;line-height:1.8}a{display:inline-block;color:#214f43;font-size:14px;text-underline-offset:5px;margin-top:10px}a:focus-visible{outline:2px solid #214f43;outline-offset:6px}footer{font-size:12px;color:#78847d;margin-top:22px}@media(max-width:480px){.card{padding:28px 24px}body{padding:24px 18px}}\n</style>\n<main>\n<div class=\"brand\"><span class=\"mark\" aria-hidden=\"true\">T</span>TokenSheep</div>\n<section class=\"card\" aria-labelledby=\"title\">\n<div class=\"eyebrow\" lang=\"en\">REGIONAL AVAILABILITY</div>\n<h1 id=\"title\">此地区暂不提供服务</h1>\n<p>TokenSheep 网站暂不面向中国大陆地区提供服务。<br>请确保您在可使用的地区访问。</p>\n<p class=\"note\">如果您已位于可使用地区，请检查当前网络的出口地区后重试。</p>\n<a href=\"/\">重新检查访问</a>\n<p class=\"en\" lang=\"en\">This website is not available in mainland China. Please access TokenSheep from a supported region. If you are already in a supported region, check your network location and try again.</p>\n</section>\n<footer>TokenSheep · 地区访问说明</footer>\n</main>\n</html>\n<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'a4b0da670a32c200',t:'MTc5MjA4ODU4Nw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);\";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type=\"module\" src=\"https://static.cloudflareinsights.com/beacon.min.js/v4bc70e2c01a94c73b74392e4234840661791215815920\" integrity=\"sha512-L0ha0OXavK/8okipN9F8BtP84dg9DUhPERbBXzwI6dgTA55d2+yweo3pn5CSFYs45/r8md2+xvUPtTdvTNRfjA==\" data-cf-beacon='{\"version\":\"2024.11.0\",\"token\":\"b371a9495e254d47ab52a978fc170bfb\",\"r\":1,\"spa\":2}' crossorigin=\"anonymous\"></script>\n",
+        "rawOutput": "HTTP/1.1 403\nDate: Thu, 15 Oct 2026 18:23:07 GMT\nContent-Type: text/html; charset=utf-8\nTransfer-Encoding: chunked\nConnection: close\nReport-To: {\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=U1YsDYLxNf8dam4kIl65qc6blL70QB31HH8HI9%2FYmOtvwChy1cIqnnTaq5z2dHug72Rq5aW93R0Ej2qcX7CldqpH6qYdYowCQCbmHm6iBuOdGDxswgw45uLfFRlSHu13v7Z%2BpSqo\"}]}\nalt-svc: h3=\":443\"; ma=86400\nCache-Control: no-store\nNel: {\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}\nlast-modified: Thu, 15 Oct 2026 18:22:22 GMT\nServer: cloudflare\nvary: Accept-Encoding\nx-content-type-options: nosniff\ncf-cache-status: DYNAMIC\nServer-Timing: cfCacheStatus;desc=\"DYNAMIC\"\nServer-Timing: cfEdge;dur=37,cfOrigin;dur=300\nContent-Encoding: br\nCF-RAY: a4b0da670a32c200-AMS\n\n<!doctype html>\n<html lang=\"zh-CN\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<meta name=\"robots\" content=\"noindex,nofollow\">\n<title>此地区暂不提供服务 · TokenSheep</title>\n<style>\n:root{color-scheme:light;font-family:Inter,-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif;color:#182d2a;background:#f7f9f6}*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:32px 20px}main{width:100%;max-width:620px}.brand{font-size:21px;font-weight:700;letter-spacing:-.6px;display:flex;align-items:center;gap:12px}.mark{width:36px;height:36px;border-radius:12px;background:#214f43;color:white;display:grid;place-items:center;font-size:22px}.card{margin-top:32px;padding:40px;background:#fff;border:1px solid #e2e8e1;border-radius:24px;box-shadow:0 12px 48px #244a3510}.eyebrow{font-size:11px;letter-spacing:2px;color:#527365;font-weight:600}h1{font-size:clamp(25px,5vw,32px);line-height:1.4;margin:18px 0 22px;letter-spacing:-.6px}p{font-size:15px;line-height:1.9;color:#57645f;margin:12px 0}.note{padding:17px 20px;background:#f4f7f3;border-radius:12px;margin:24px 0}.en{border-top:1px solid #e9ede7;padding-top:24px;margin-top:28px;font-size:13px;line-height:1.8}a{display:inline-block;color:#214f43;font-size:14px;text-underline-offset:5px;margin-top:10px}a:focus-visible{outline:2px solid #214f43;outline-offset:6px}footer{font-size:12px;color:#78847d;margin-top:22px}@media(max-width:480px){.card{padding:28px 24px}body{padding:24px 18px}}\n</style>\n<main>\n<div class=\"brand\"><span class=\"mark\" aria-hidden=\"true\">T</span>TokenSheep</div>\n<section class=\"card\" aria-labelledby=\"title\">\n<div class=\"eyebrow\" lang=\"en\">REGIONAL AVAILABILITY</div>\n<h1 id=\"title\">此地区暂不提供服务</h1>\n<p>TokenSheep 网站暂不面向中国大陆地区提供服务。<br>请确保您在可使用的地区访问。</p>\n<p class=\"note\">如果您已位于可使用地区，请检查当前网络的出口地区后重试。</p>\n<a href=\"/\">重新检查访问</a>\n<p class=\"en\" lang=\"en\">This website is not available in mainland China. Please access TokenSheep from a supported region. If you are already in a supported region, check your network location and try again.</p>\n</section>\n<footer>TokenSheep · 地区访问说明</footer>\n</main>\n</html>\n<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'a4b0da670a32c200',t:'MTc5MjA4ODU4Nw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);\";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type=\"module\" src=\"https://static.cloudflareinsights.com/beacon.min.js/v4bc70e2c01a94c73b74392e4234840661791215815920\" integrity=\"sha512-L0ha0OXavK/8okipN9F8BtP84dg9DUhPERbBXzwI6dgTA55d2+yweo3pn5CSFYs45/r8md2+xvUPtTdvTNRfjA==\" data-cf-beacon='{\"version\":\"2024.11.0\",\"token\":\"b371a9495e254d47ab52a978fc170bfb\",\"r\":1,\"spa\":2}' crossorigin=\"anonymous\"></script>\n",
+        "truncated": false,
+        "statusCode": 403,
+        "statusCodeName": "Forbidden",
+        "timings": {
+          "total": 939,
+          "dns": 92,
+          "tcp": 164,
+          "tls": 174,
+          "firstByte": 508,
+          "download": 1
+        },
+        "tls": {
+          "authorized": true,
+          "protocol": "TLSv1.3",
+          "cipherName": "TLS_AES_256_GCM_SHA384",
+          "createdAt": "2026-09-01T20:36:05.000Z",
+          "expiresAt": "2026-11-30T21:35:40.000Z",
+          "issuer": {
+            "C": "US",
+            "O": "Google Trust Services",
+            "CN": "WE1"
+          },
+          "subject": {
+            "CN": "tokensheep.fun",
+            "alt": "DNS:tokensheep.fun, DNS:*.tokensheep.fun"
+          },
+          "keyType": "EC",
+          "keyBits": 256,
+          "serialNumber": "54:3A:FD:72:43:EF:06:AE:0E:EC:79:FD:04:A7:BA:E3",
+          "fingerprint256": "20:97:82:C3:9A:97:EA:3C:EB:18:41:74:99:D0:9D:F8:64:F9:F2:7D:3F:CB:66:B1:6A:04:6A:3D:C0:90:CC:A3",
+          "publicKey": "04:55:96:C5:B4:AB:FD:92:95:CD:32:12:AC:B0:86:63:5B:34:59:F5:C6:25:70:ED:50:FE:81:67:06:73:8F:97:AA:81:C1:CF:A0:EB:60:6C:FB:B6:D9:4E:C4:61:79:6B:50:E0:CB:72:9F:52:89:29:79:09:E4:C8:A3:E2:C9:2D:9C"
+        }
+      }
+    },
+    {
+      "probe": {
+        "continent": "AS",
+        "region": "Eastern Asia",
+        "country": "CN",
+        "state": null,
+        "city": "Guangzhou",
+        "asn": 45090,
+        "longitude": 113.25,
+        "latitude": 23.12,
+        "network": "Shenzhen Tencent Computer Systems Company",
+        "tags": [
+          "datacenter-network",
+          "u-yanranxiaoxi"
+        ],
+        "resolvers": [
+          "private",
+          "private"
+        ]
+      },
+      "result": {
+        "status": "finished",
+        "resolvedAddress": "172.67.201.147",
+        "headers": {
+          "date": "Thu, 15 Oct 2026 18:23:07 GMT",
+          "content-type": "text/html; charset=utf-8",
+          "transfer-encoding": "chunked",
+          "connection": "close",
+          "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=xTEOPhTnuhBaZI9ADFJ4amSx3lANF%2BpAlgjoxrcjeu6MuwC6vYRhpjPU2Q69iO7hfnf%2FjRpNbJ0igKcDpYfICrdUjQ1VaDkFPOpS9uQN%2FilFGwyCxGjKmQcJkWOW2NqTd7tmcwKO\"}]}",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-store",
+          "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+          "last-modified": "Thu, 15 Oct 2026 18:22:22 GMT",
+          "server": "cloudflare",
+          "vary": "Accept-Encoding",
+          "x-content-type-options": "nosniff",
+          "cf-cache-status": "DYNAMIC",
+          "server-timing": [
+            "cfCacheStatus;desc=\"DYNAMIC\"",
+            "cfEdge;dur=37,cfOrigin;dur=260"
+          ],
+          "content-encoding": "br",
+          "cf-ray": "a4b0da682b218869-AMS"
+        },
+        "rawHeaders": "Date: Thu, 15 Oct 2026 18:23:07 GMT\nContent-Type: text/html; charset=utf-8\nTransfer-Encoding: chunked\nConnection: close\nReport-To: {\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=xTEOPhTnuhBaZI9ADFJ4amSx3lANF%2BpAlgjoxrcjeu6MuwC6vYRhpjPU2Q69iO7hfnf%2FjRpNbJ0igKcDpYfICrdUjQ1VaDkFPOpS9uQN%2FilFGwyCxGjKmQcJkWOW2NqTd7tmcwKO\"}]}\nalt-svc: h3=\":443\"; ma=86400\nCache-Control: no-store\nNel: {\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}\nlast-modified: Thu, 15 Oct 2026 18:22:22 GMT\nServer: cloudflare\nvary: Accept-Encoding\nx-content-type-options: nosniff\ncf-cache-status: DYNAMIC\nServer-Timing: cfCacheStatus;desc=\"DYNAMIC\"\nServer-Timing: cfEdge;dur=37,cfOrigin;dur=260\nContent-Encoding: br\nCF-RAY: a4b0da682b218869-AMS",
+        "rawBody": "<!doctype html>\n<html lang=\"zh-CN\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<meta name=\"robots\" content=\"noindex,nofollow\">\n<title>此地区暂不提供服务 · TokenSheep</title>\n<style>\n:root{color-scheme:light;font-family:Inter,-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif;color:#182d2a;background:#f7f9f6}*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:32px 20px}main{width:100%;max-width:620px}.brand{font-size:21px;font-weight:700;letter-spacing:-.6px;display:flex;align-items:center;gap:12px}.mark{width:36px;height:36px;border-radius:12px;background:#214f43;color:white;display:grid;place-items:center;font-size:22px}.card{margin-top:32px;padding:40px;background:#fff;border:1px solid #e2e8e1;border-radius:24px;box-shadow:0 12px 48px #244a3510}.eyebrow{font-size:11px;letter-spacing:2px;color:#527365;font-weight:600}h1{font-size:clamp(25px,5vw,32px);line-height:1.4;margin:18px 0 22px;letter-spacing:-.6px}p{font-size:15px;line-height:1.9;color:#57645f;margin:12px 0}.note{padding:17px 20px;background:#f4f7f3;border-radius:12px;margin:24px 0}.en{border-top:1px solid #e9ede7;padding-top:24px;margin-top:28px;font-size:13px;line-height:1.8}a{display:inline-block;color:#214f43;font-size:14px;text-underline-offset:5px;margin-top:10px}a:focus-visible{outline:2px solid #214f43;outline-offset:6px}footer{font-size:12px;color:#78847d;margin-top:22px}@media(max-width:480px){.card{padding:28px 24px}body{padding:24px 18px}}\n</style>\n<main>\n<div class=\"brand\"><span class=\"mark\" aria-hidden=\"true\">T</span>TokenSheep</div>\n<section class=\"card\" aria-labelledby=\"title\">\n<div class=\"eyebrow\" lang=\"en\">REGIONAL AVAILABILITY</div>\n<h1 id=\"title\">此地区暂不提供服务</h1>\n<p>TokenSheep 网站暂不面向中国大陆地区提供服务。<br>请确保您在可使用的地区访问。</p>\n<p class=\"note\">如果您已位于可使用地区，请检查当前网络的出口地区后重试。</p>\n<a href=\"/\">重新检查访问</a>\n<p class=\"en\" lang=\"en\">This website is not available in mainland China. Please access TokenSheep from a supported region. If you are already in a supported region, check your network location and try again.</p>\n</section>\n<footer>TokenSheep · 地区访问说明</footer>\n</main>\n</html>\n<script type=\"module\" src=\"https://static.cloudflareinsights.com/beacon.min.js/v4bc70e2c01a94c73b74392e4234840661791215815920\" integrity=\"sha512-L0ha0OXavK/8okipN9F8BtP84dg9DUhPERbBXzwI6dgTA55d2+yweo3pn5CSFYs45/r8md2+xvUPtTdvTNRfjA==\" data-cf-beacon='{\"version\":\"2024.11.0\",\"token\":\"b371a9495e254d47ab52a978fc170bfb\",\"r\":1,\"spa\":2}' crossorigin=\"anonymous\"></script>\n<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'a4b0da682b218869',t:'MTc5MjA4ODU4Nw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);\";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>",
+        "rawOutput": "HTTP/1.1 403\nDate: Thu, 15 Oct 2026 18:23:07 GMT\nContent-Type: text/html; charset=utf-8\nTransfer-Encoding: chunked\nConnection: close\nReport-To: {\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=xTEOPhTnuhBaZI9ADFJ4amSx3lANF%2BpAlgjoxrcjeu6MuwC6vYRhpjPU2Q69iO7hfnf%2FjRpNbJ0igKcDpYfICrdUjQ1VaDkFPOpS9uQN%2FilFGwyCxGjKmQcJkWOW2NqTd7tmcwKO\"}]}\nalt-svc: h3=\":443\"; ma=86400\nCache-Control: no-store\nNel: {\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}\nlast-modified: Thu, 15 Oct 2026 18:22:22 GMT\nServer: cloudflare\nvary: Accept-Encoding\nx-content-type-options: nosniff\ncf-cache-status: DYNAMIC\nServer-Timing: cfCacheStatus;desc=\"DYNAMIC\"\nServer-Timing: cfEdge;dur=37,cfOrigin;dur=260\nContent-Encoding: br\nCF-RAY: a4b0da682b218869-AMS\n\n<!doctype html>\n<html lang=\"zh-CN\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<meta name=\"robots\" content=\"noindex,nofollow\">\n<title>此地区暂不提供服务 · TokenSheep</title>\n<style>\n:root{color-scheme:light;font-family:Inter,-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif;color:#182d2a;background:#f7f9f6}*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:32px 20px}main{width:100%;max-width:620px}.brand{font-size:21px;font-weight:700;letter-spacing:-.6px;display:flex;align-items:center;gap:12px}.mark{width:36px;height:36px;border-radius:12px;background:#214f43;color:white;display:grid;place-items:center;font-size:22px}.card{margin-top:32px;padding:40px;background:#fff;border:1px solid #e2e8e1;border-radius:24px;box-shadow:0 12px 48px #244a3510}.eyebrow{font-size:11px;letter-spacing:2px;color:#527365;font-weight:600}h1{font-size:clamp(25px,5vw,32px);line-height:1.4;margin:18px 0 22px;letter-spacing:-.6px}p{font-size:15px;line-height:1.9;color:#57645f;margin:12px 0}.note{padding:17px 20px;background:#f4f7f3;border-radius:12px;margin:24px 0}.en{border-top:1px solid #e9ede7;padding-top:24px;margin-top:28px;font-size:13px;line-height:1.8}a{display:inline-block;color:#214f43;font-size:14px;text-underline-offset:5px;margin-top:10px}a:focus-visible{outline:2px solid #214f43;outline-offset:6px}footer{font-size:12px;color:#78847d;margin-top:22px}@media(max-width:480px){.card{padding:28px 24px}body{padding:24px 18px}}\n</style>\n<main>\n<div class=\"brand\"><span class=\"mark\" aria-hidden=\"true\">T</span>TokenSheep</div>\n<section class=\"card\" aria-labelledby=\"title\">\n<div class=\"eyebrow\" lang=\"en\">REGIONAL AVAILABILITY</div>\n<h1 id=\"title\">此地区暂不提供服务</h1>\n<p>TokenSheep 网站暂不面向中国大陆地区提供服务。<br>请确保您在可使用的地区访问。</p>\n<p class=\"note\">如果您已位于可使用地区，请检查当前网络的出口地区后重试。</p>\n<a href=\"/\">重新检查访问</a>\n<p class=\"en\" lang=\"en\">This website is not available in mainland China. Please access TokenSheep from a supported region. If you are already in a supported region, check your network location and try again.</p>\n</section>\n<footer>TokenSheep · 地区访问说明</footer>\n</main>\n</html>\n<script type=\"module\" src=\"https://static.cloudflareinsights.com/beacon.min.js/v4bc70e2c01a94c73b74392e4234840661791215815920\" integrity=\"sha512-L0ha0OXavK/8okipN9F8BtP84dg9DUhPERbBXzwI6dgTA55d2+yweo3pn5CSFYs45/r8md2+xvUPtTdvTNRfjA==\" data-cf-beacon='{\"version\":\"2024.11.0\",\"token\":\"b371a9495e254d47ab52a978fc170bfb\",\"r\":1,\"spa\":2}' crossorigin=\"anonymous\"></script>\n<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'a4b0da682b218869',t:'MTc5MjA4ODU4Nw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);\";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>",
+        "truncated": false,
+        "statusCode": 403,
+        "statusCodeName": "Forbidden",
+        "timings": {
+          "total": 1255,
+          "dns": 271,
+          "tcp": 224,
+          "tls": 231,
+          "firstByte": 528,
+          "download": 1
+        },
+        "tls": {
+          "authorized": true,
+          "protocol": "TLSv1.3",
+          "cipherName": "TLS_AES_256_GCM_SHA384",
+          "createdAt": "2026-09-01T20:36:05.000Z",
+          "expiresAt": "2026-11-30T21:35:40.000Z",
+          "issuer": {
+            "C": "US",
+            "O": "Google Trust Services",
+            "CN": "WE1"
+          },
+          "subject": {
+            "CN": "tokensheep.fun",
+            "alt": "DNS:tokensheep.fun, DNS:*.tokensheep.fun"
+          },
+          "keyType": "EC",
+          "keyBits": 256,
+          "serialNumber": "54:3A:FD:72:43:EF:06:AE:0E:EC:79:FD:04:A7:BA:E3",
+          "fingerprint256": "20:97:82:C3:9A:97:EA:3C:EB:18:41:74:99:D0:9D:F8:64:F9:F2:7D:3F:CB:66:B1:6A:04:6A:3D:C0:90:CC:A3",
+          "publicKey": "04:55:96:C5:B4:AB:FD:92:95:CD:32:12:AC:B0:86:63:5B:34:59:F5:C6:25:70:ED:50:FE:81:67:06:73:8F:97:AA:81:C1:CF:A0:EB:60:6C:FB:B6:D9:4E:C4:61:79:6B:50:E0:CB:72:9F:52:89:29:79:09:E4:C8:A3:E2:C9:2D:9C"
+        }
+      }
+    },
+    {
+      "probe": {
+        "continent": "AS",
+        "region": "Eastern Asia",
+        "country": "CN",
+        "state": null,
+        "city": "Shanghai",
+        "asn": 45090,
+        "longitude": 121.46,
+        "latitude": 31.22,
+        "network": "Shenzhen Tencent Computer Systems Company",
+        "tags": [
+          "datacenter-network",
+          "u-FengLing02"
+        ],
+        "resolvers": [
+          "183.60.83.19",
+          "183.60.82.98"
+        ]
+      },
+      "result": {
+        "status": "finished",
+        "resolvedAddress": "172.67.201.147",
+        "headers": {
+          "date": "Thu, 15 Oct 2026 18:23:07 GMT",
+          "content-type": "text/html; charset=utf-8",
+          "transfer-encoding": "chunked",
+          "connection": "close",
+          "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Rk2de%2BtzxgBPHjz5YIUog3OSQXzKklniGAdwPQPvq%2FxyPGH%2FZnsmrZ8xKApreMsLrC0a50st128sVKFntlG0b1eCMfqSxLku9HJbiB2O8kn%2BID84fMRePA%2BQcISh5gCwlD6lHDXG\"}]}",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-store",
+          "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+          "last-modified": "Thu, 15 Oct 2026 18:22:22 GMT",
+          "server": "cloudflare",
+          "vary": "Accept-Encoding",
+          "x-content-type-options": "nosniff",
+          "cf-cache-status": "DYNAMIC",
+          "server-timing": [
+            "cfCacheStatus;desc=\"DYNAMIC\"",
+            "cfEdge;dur=51,cfOrigin;dur=236"
+          ],
+          "content-encoding": "br",
+          "cf-ray": "a4b0da681cb4e902-LHR"
+        },
+        "rawHeaders": "Date: Thu, 15 Oct 2026 18:23:07 GMT\nContent-Type: text/html; charset=utf-8\nTransfer-Encoding: chunked\nConnection: close\nReport-To: {\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Rk2de%2BtzxgBPHjz5YIUog3OSQXzKklniGAdwPQPvq%2FxyPGH%2FZnsmrZ8xKApreMsLrC0a50st128sVKFntlG0b1eCMfqSxLku9HJbiB2O8kn%2BID84fMRePA%2BQcISh5gCwlD6lHDXG\"}]}\nalt-svc: h3=\":443\"; ma=86400\nCache-Control: no-store\nNel: {\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}\nlast-modified: Thu, 15 Oct 2026 18:22:22 GMT\nServer: cloudflare\nvary: Accept-Encoding\nx-content-type-options: nosniff\ncf-cache-status: DYNAMIC\nServer-Timing: cfCacheStatus;desc=\"DYNAMIC\"\nServer-Timing: cfEdge;dur=51,cfOrigin;dur=236\nContent-Encoding: br\nCF-RAY: a4b0da681cb4e902-LHR",
+        "rawBody": "<!doctype html>\n<html lang=\"zh-CN\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<meta name=\"robots\" content=\"noindex,nofollow\">\n<title>此地区暂不提供服务 · TokenSheep</title>\n<style>\n:root{color-scheme:light;font-family:Inter,-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif;color:#182d2a;background:#f7f9f6}*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:32px 20px}main{width:100%;max-width:620px}.brand{font-size:21px;font-weight:700;letter-spacing:-.6px;display:flex;align-items:center;gap:12px}.mark{width:36px;height:36px;border-radius:12px;background:#214f43;color:white;display:grid;place-items:center;font-size:22px}.card{margin-top:32px;padding:40px;background:#fff;border:1px solid #e2e8e1;border-radius:24px;box-shadow:0 12px 48px #244a3510}.eyebrow{font-size:11px;letter-spacing:2px;color:#527365;font-weight:600}h1{font-size:clamp(25px,5vw,32px);line-height:1.4;margin:18px 0 22px;letter-spacing:-.6px}p{font-size:15px;line-height:1.9;color:#57645f;margin:12px 0}.note{padding:17px 20px;background:#f4f7f3;border-radius:12px;margin:24px 0}.en{border-top:1px solid #e9ede7;padding-top:24px;margin-top:28px;font-size:13px;line-height:1.8}a{display:inline-block;color:#214f43;font-size:14px;text-underline-offset:5px;margin-top:10px}a:focus-visible{outline:2px solid #214f43;outline-offset:6px}footer{font-size:12px;color:#78847d;margin-top:22px}@media(max-width:480px){.card{padding:28px 24px}body{padding:24px 18px}}\n</style>\n<main>\n<div class=\"brand\"><span class=\"mark\" aria-hidden=\"true\">T</span>TokenSheep</div>\n<section class=\"card\" aria-labelledby=\"title\">\n<div class=\"eyebrow\" lang=\"en\">REGIONAL AVAILABILITY</div>\n<h1 id=\"title\">此地区暂不提供服务</h1>\n<p>TokenSheep 网站暂不面向中国大陆地区提供服务。<br>请确保您在可使用的地区访问。</p>\n<p class=\"note\">如果您已位于可使用地区，请检查当前网络的出口地区后重试。</p>\n<a href=\"/\">重新检查访问</a>\n<p class=\"en\" lang=\"en\">This website is not available in mainland China. Please access TokenSheep from a supported region. If you are already in a supported region, check your network location and try again.</p>\n</section>\n<footer>TokenSheep · 地区访问说明</footer>\n</main>\n</html>\n<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'a4b0da681cb4e902',t:'MTc5MjA4ODU4Nw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);\";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type=\"module\" src=\"https://static.cloudflareinsights.com/beacon.min.js/v4bc70e2c01a94c73b74392e4234840661791215815920\" integrity=\"sha512-L0ha0OXavK/8okipN9F8BtP84dg9DUhPERbBXzwI6dgTA55d2+yweo3pn5CSFYs45/r8md2+xvUPtTdvTNRfjA==\" data-cf-beacon='{\"version\":\"2024.11.0\",\"token\":\"b371a9495e254d47ab52a978fc170bfb\",\"r\":1,\"spa\":2}' crossorigin=\"anonymous\"></script>\n",
+        "rawOutput": "HTTP/1.1 403\nDate: Thu, 15 Oct 2026 18:23:07 GMT\nContent-Type: text/html; charset=utf-8\nTransfer-Encoding: chunked\nConnection: close\nReport-To: {\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Rk2de%2BtzxgBPHjz5YIUog3OSQXzKklniGAdwPQPvq%2FxyPGH%2FZnsmrZ8xKApreMsLrC0a50st128sVKFntlG0b1eCMfqSxLku9HJbiB2O8kn%2BID84fMRePA%2BQcISh5gCwlD6lHDXG\"}]}\nalt-svc: h3=\":443\"; ma=86400\nCache-Control: no-store\nNel: {\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}\nlast-modified: Thu, 15 Oct 2026 18:22:22 GMT\nServer: cloudflare\nvary: Accept-Encoding\nx-content-type-options: nosniff\ncf-cache-status: DYNAMIC\nServer-Timing: cfCacheStatus;desc=\"DYNAMIC\"\nServer-Timing: cfEdge;dur=51,cfOrigin;dur=236\nContent-Encoding: br\nCF-RAY: a4b0da681cb4e902-LHR\n\n<!doctype html>\n<html lang=\"zh-CN\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<meta name=\"robots\" content=\"noindex,nofollow\">\n<title>此地区暂不提供服务 · TokenSheep</title>\n<style>\n:root{color-scheme:light;font-family:Inter,-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif;color:#182d2a;background:#f7f9f6}*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:32px 20px}main{width:100%;max-width:620px}.brand{font-size:21px;font-weight:700;letter-spacing:-.6px;display:flex;align-items:center;gap:12px}.mark{width:36px;height:36px;border-radius:12px;background:#214f43;color:white;display:grid;place-items:center;font-size:22px}.card{margin-top:32px;padding:40px;background:#fff;border:1px solid #e2e8e1;border-radius:24px;box-shadow:0 12px 48px #244a3510}.eyebrow{font-size:11px;letter-spacing:2px;color:#527365;font-weight:600}h1{font-size:clamp(25px,5vw,32px);line-height:1.4;margin:18px 0 22px;letter-spacing:-.6px}p{font-size:15px;line-height:1.9;color:#57645f;margin:12px 0}.note{padding:17px 20px;background:#f4f7f3;border-radius:12px;margin:24px 0}.en{border-top:1px solid #e9ede7;padding-top:24px;margin-top:28px;font-size:13px;line-height:1.8}a{display:inline-block;color:#214f43;font-size:14px;text-underline-offset:5px;margin-top:10px}a:focus-visible{outline:2px solid #214f43;outline-offset:6px}footer{font-size:12px;color:#78847d;margin-top:22px}@media(max-width:480px){.card{padding:28px 24px}body{padding:24px 18px}}\n</style>\n<main>\n<div class=\"brand\"><span class=\"mark\" aria-hidden=\"true\">T</span>TokenSheep</div>\n<section class=\"card\" aria-labelledby=\"title\">\n<div class=\"eyebrow\" lang=\"en\">REGIONAL AVAILABILITY</div>\n<h1 id=\"title\">此地区暂不提供服务</h1>\n<p>TokenSheep 网站暂不面向中国大陆地区提供服务。<br>请确保您在可使用的地区访问。</p>\n<p class=\"note\">如果您已位于可使用地区，请检查当前网络的出口地区后重试。</p>\n<a href=\"/\">重新检查访问</a>\n<p class=\"en\" lang=\"en\">This website is not available in mainland China. Please access TokenSheep from a supported region. If you are already in a supported region, check your network location and try again.</p>\n</section>\n<footer>TokenSheep · 地区访问说明</footer>\n</main>\n</html>\n<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'a4b0da681cb4e902',t:'MTc5MjA4ODU4Nw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);\";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type=\"module\" src=\"https://static.cloudflareinsights.com/beacon.min.js/v4bc70e2c01a94c73b74392e4234840661791215815920\" integrity=\"sha512-L0ha0OXavK/8okipN9F8BtP84dg9DUhPERbBXzwI6dgTA55d2+yweo3pn5CSFYs45/r8md2+xvUPtTdvTNRfjA==\" data-cf-beacon='{\"version\":\"2024.11.0\",\"token\":\"b371a9495e254d47ab52a978fc170bfb\",\"r\":1,\"spa\":2}' crossorigin=\"anonymous\"></script>\n",
+        "truncated": false,
+        "statusCode": 403,
+        "statusCodeName": "Forbidden",
+        "timings": {
+          "total": 1226,
+          "dns": 331,
+          "tcp": 194,
+          "tls": 211,
+          "firstByte": 489,
+          "download": 1
+        },
+        "tls": {
+          "authorized": true,
+          "protocol": "TLSv1.3",
+          "cipherName": "TLS_AES_256_GCM_SHA384",
+          "createdAt": "2026-09-01T20:36:05.000Z",
+          "expiresAt": "2026-11-30T21:35:40.000Z",
+          "issuer": {
+            "C": "US",
+            "O": "Google Trust Services",
+            "CN": "WE1"
+          },
+          "subject": {
+            "CN": "tokensheep.fun",
+            "alt": "DNS:tokensheep.fun, DNS:*.tokensheep.fun"
+          },
+          "keyType": "EC",
+          "keyBits": 256,
+          "serialNumber": "54:3A:FD:72:43:EF:06:AE:0E:EC:79:FD:04:A7:BA:E3",
+          "fingerprint256": "20:97:82:C3:9A:97:EA:3C:EB:18:41:74:99:D0:9D:F8:64:F9:F2:7D:3F:CB:66:B1:6A:04:6A:3D:C0:90:CC:A3",
+          "publicKey": "04:55:96:C5:B4:AB:FD:92:95:CD:32:12:AC:B0:86:63:5B:34:59:F5:C6:25:70:ED:50:FE:81:67:06:73:8F:97:AA:81:C1:CF:A0:EB:60:6C:FB:B6:D9:4E:C4:61:79:6B:50:E0:CB:72:9F:52:89:29:79:09:E4:C8:A3:E2:C9:2D:9C"
+        }
+      }
+    }
+  ]
+}
