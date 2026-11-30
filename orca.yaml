@@ -6,7 +6,14 @@ setupAgentStartupPolicy: start-immediately
 scripts:
   setup: |
     set -euo pipefail
-    export PATH="$HOME/.bun/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+    # Prefer nvm Node 22 when present: Homebrew Node 26 installs a global
+    # `localStorage` that shadows jsdom's, breaking web unit tests.
+    NODE22_BIN="$HOME/.nvm/versions/node/v22.21.0/bin"
+    if [ -d "$NODE22_BIN" ]; then
+      export PATH="$HOME/.bun/bin:$NODE22_BIN:/opt/homebrew/bin:/usr/local/bin:$PATH"
+    else
+      export PATH="$HOME/.bun/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+    fi
 
     # 1. Ensure embedded frontend dist placeholders exist so Go build/test works immediately
     if [ ! -f "web/dist/index.html" ]; then

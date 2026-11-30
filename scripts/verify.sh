@@ -3,7 +3,23 @@
 # Used by dev-pm and worker agents to ensure baseline red-to-green compliance.
 set -euo pipefail
 
-export PATH="$HOME/.bun/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+# Prefer nvm Node 22 when present: Homebrew Node 26 installs a global
+# `localStorage` that shadows jsdom's, breaking web unit tests.
+NODE22_BIN="$HOME/.nvm/versions/node/v22.21.0/bin"
+if [ -d "$NODE22_BIN" ]; then
+  export PATH="$HOME/.bun/bin:$NODE22_BIN:/opt/homebrew/bin:/usr/local/bin:$PATH"
+else
+  export PATH="$HOME/.bun/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+fi
+
+# `C`/`POSIX`/unset locales make Node's Intl format currency with a space
+# ("$ 0.6"), while the web tests and existing snapshots expect "$0.6".
+case "${LANG:-}" in
+  "" | C | POSIX) export LANG=en_US.UTF-8 ;;
+esac
+case "${LC_ALL:-}" in
+  "" | C | POSIX) export LC_ALL=en_US.UTF-8 ;;
+esac
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_ROOT"
