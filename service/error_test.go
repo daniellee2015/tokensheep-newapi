@@ -15,6 +15,7 @@ import (
 	taskdto "github.com/QuantumNous/new-api/dto"
 	"github.com/QuantumNous/new-api/relaykit/types"
 	"github.com/gin-gonic/gin"
+	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
@@ -106,7 +107,7 @@ func TestPublicUpstreamErrorUsesOnlyGatewayControlledFields(t *testing.T) {
 		publicCode     types.ErrorCode
 	}{
 		{name: "bad request", upstreamStatus: http.StatusBadRequest, publicStatus: http.StatusBadRequest, publicMessage: publicServiceUnavailableMessage, publicCode: types.ErrorCodeInvalidRequest},
-		{name: "upstream authentication", upstreamStatus: http.StatusUnauthorized, publicStatus: http.StatusServiceUnavailable, publicMessage: "Service temporarily unavailable", publicCode: types.ErrorCodeServiceUnavailable},
+		{name: "upstream authentication", upstreamStatus: http.StatusUnauthorized, publicStatus: http.StatusUnauthorized, publicMessage: publicAuthenticationMessage, publicCode: types.ErrorCodeUpstreamAuthentication},
 		{name: "rate limit", upstreamStatus: http.StatusTooManyRequests, publicStatus: http.StatusTooManyRequests, publicMessage: "Rate limit exceeded. Retry later.", publicCode: types.ErrorCodeRateLimitExceeded},
 		{name: "bad gateway", upstreamStatus: http.StatusBadGateway, publicStatus: http.StatusBadGateway, publicMessage: "Service temporarily unavailable", publicCode: types.ErrorCodeBadResponseStatusCode},
 		{name: "invalid status", upstreamStatus: 0, publicStatus: http.StatusServiceUnavailable, publicMessage: "Service temporarily unavailable", publicCode: types.ErrorCodeServiceUnavailable},
@@ -134,6 +135,84 @@ func TestPublicUpstreamErrorUsesOnlyGatewayControlledFields(t *testing.T) {
 			require.Equal(t, time.Second, public.RetryAfter())
 			require.NotContains(t, public.ToOpenAIError().Message, "accounts")
 			require.NotContains(t, public.ToOpenAIError().Message, "upstream-id")
+		})
+	}
+}
+
+func TestPublicUpstreamErrorAlignsCapacityTimeoutAndAccountBoundaries(t *testing.T) {
+	tests := []struct {
+		name       string
+		statusCode int
+		message    string
+		wantStatus int
+		wantMsg    string
+		wantCode   types.ErrorCode
+	}{
+		{"model capacity", http.StatusServiceUnavailable, "No capacity available for model gemini-3-flash on the server", http.StatusServiceUnavailable, publicModelCapacityMessage, types.ErrorCodeModelCapacityExhausted},
+		{"client closed", 499, "client closed request", 499, publicClientClosedMessage, types.ErrorCodeClientClosedRequest},
+		{"custom timeout", 598, "network read timeout", http.StatusGatewayTimeout, publicTimeoutMessage, types.ErrorCodeUpstreamTimeout},
+		{"stream interruption", 598, "unexpected EOF", http.StatusBadGateway, publicInterruptedMessage, types.ErrorCodeUpstreamInterrupted},
+		{"account verification", http.StatusForbidden, "Verify your account to continue", http.StatusForbidden, publicAccountVerificationMsg, types.ErrorCodeAccountVerification},
+		{"gateway timeout", http.StatusGatewayTimeout, "upstream did not respond", http.StatusGatewayTimeout, publicTimeoutMessage, types.ErrorCodeUpstreamTimeout},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			upstream := types.NewOpenAIError(errors.New(tt.message), types.ErrorCodeBadResponseStatusCode, tt.statusCode)
+			public := PublicUpstreamError(upstream)
+			require.Equal(t, tt.wantStatus, public.StatusCode)
+			require.Equal(t, tt.wantMsg, public.Error())
+			require.Equal(t, tt.wantCode, public.GetErrorCode())
+		})
+	}
+}
+
+func TestPublicUpstreamErrorAlignsStructuredGatewayFailures(t *testing.T) {
+	tests := []struct {
+		name       string
+		statusCode int
+		message    string
+		wantStatus int
+		wantMsg    string
+		wantCode   types.ErrorCode
+	}{
+		{"capacity returned as CPA 429", http.StatusTooManyRequests, `{"status":"RESOURCE_EXHAUSTED","details":[{"reason":"MODEL_CAPACITY_EXHAUSTED"}]}`, http.StatusServiceUnavailable, publicModelCapacityMessage, types.ErrorCodeModelCapacityExhausted},
+		{"resource returned as 429", http.StatusTooManyRequests, "Resource has been exhausted (e.g. check quota).", http.StatusTooManyRequests, publicResourceMessage, types.ErrorCodeResourceExhausted},
+		{"hard quota", http.StatusTooManyRequests, "Quota exhausted for this account", http.StatusTooManyRequests, publicQuotaMessage, types.ErrorCodeQuotaExhausted},
+		{"validation marker", http.StatusForbidden, "PERMISSION_DENIED: VALIDATION_REQUIRED", http.StatusForbidden, publicAccountVerificationMsg, types.ErrorCodeAccountVerification},
+		{"generic rate limit", http.StatusTooManyRequests, "Too Many Requests", http.StatusTooManyRequests, publicRateLimitMessage, types.ErrorCodeRateLimitExceeded},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			upstream := types.NewOpenAIError(errors.New(tt.message), types.ErrorCodeBadResponseStatusCode, tt.statusCode)
+			public := PublicUpstreamError(upstream)
+			require.Equal(t, tt.wantStatus, public.StatusCode)
+			require.Equal(t, tt.wantMsg, public.Error())
+			require.Equal(t, tt.wantCode, public.GetErrorCode())
+		})
+	}
+}
+
+func TestClassifyUpstreamErrorSeparatesAccountQuotaModelAndTransportFailures(t *testing.T) {
+	tests := []struct {
+		name    string
+		status  int
+		message string
+		want    string
+	}{
+		{"account verification", http.StatusForbidden, "Verify your account to continue", "account"},
+		{"resource", http.StatusTooManyRequests, "Resource has been exhausted", "resource_exhausted"},
+		{"rate limit", http.StatusTooManyRequests, "Too Many Requests", "rate_limit"},
+		{"capacity as rate limit", http.StatusTooManyRequests, "MODEL_CAPACITY_EXHAUSTED", "model_capacity"},
+		{"model capacity", http.StatusServiceUnavailable, "No capacity available for model gemini-3-flash on the server", "model_capacity"},
+		{"client closed", 499, "client closed request", "client_closed"},
+		{"timeout", 598, "network read timeout", "timeout"},
+		{"transport", 598, "unexpected EOF", "transport"},
+		{"request", http.StatusBadRequest, "invalid payload", "request"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			err := types.NewErrorWithStatusCode(errors.New(tt.message), types.ErrorCodeBadResponseStatusCode, tt.status)
+			require.Equal(t, tt.want, ClassifyUpstreamError(err))
 		})
 	}
 }
@@ -273,6 +352,82 @@ func TestRelayErrorHandlerPacesModelCapacityFallbackWithoutRetryHeader(t *testin
 			require.Equal(t, test.want, newAPIError.RetryAfter())
 		})
 	}
+}
+
+func TestRelayErrorHandlerClassifiesStructuredCodex2APIErrors(t *testing.T) {
+	tests := []struct {
+		name       string
+		statusCode int
+		body       string
+		wantCode   types.ErrorCode
+	}{
+		{
+			name:       "model capacity reason in details",
+			statusCode: http.StatusTooManyRequests,
+			body:       `{"error":{"code":429,"message":"Resource exhausted","status":"RESOURCE_EXHAUSTED","details":[{"reason":"MODEL_CAPACITY_EXHAUSTED"}]}}`,
+			wantCode:   types.ErrorCodeModelCapacityExhausted,
+		},
+		{
+			name:       "validation required marker",
+			statusCode: http.StatusForbidden,
+			body:       `{"error":{"code":403,"message":"PERMISSION_DENIED: VALIDATION_REQUIRED"}}`,
+			wantCode:   types.ErrorCodeAccountVerification,
+		},
+		{
+			name:       "resource marker",
+			statusCode: http.StatusTooManyRequests,
+			body:       `{"error":{"code":429,"message":"Resource has been exhausted (e.g. check quota)."}}`,
+			wantCode:   types.ErrorCodeResourceExhausted,
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			err := RelayErrorHandler(context.Background(), &http.Response{
+				StatusCode: tt.statusCode,
+				Header:     make(http.Header),
+				Body:       io.NopCloser(strings.NewReader(tt.body)),
+			}, false)
+			require.NotNil(t, err)
+			assert.Equal(t, tt.wantCode, err.UpstreamClassification)
+		})
+	}
+}
+
+func TestCodex2APIBoundaryStatusesStayPubliclyActionable(t *testing.T) {
+	tests := []struct {
+		name       string
+		status     int
+		body       string
+		wantPublic int
+		wantCode   types.ErrorCode
+		wantScope  string
+	}{
+		{"stream interruption", 598, `{"error":{"code":598,"message":"unexpected EOF"}}`, http.StatusBadGateway, types.ErrorCodeUpstreamInterrupted, "transport"},
+		{"read timeout", 598, `{"error":{"code":598,"message":"network read timeout"}}`, http.StatusGatewayTimeout, types.ErrorCodeUpstreamTimeout, "timeout"},
+		{"client closed", 499, `{"error":{"code":499,"message":"client closed request"}}`, 499, types.ErrorCodeClientClosedRequest, "client_closed"},
+		{"validation in details", http.StatusForbidden, `{"error":{"code":403,"message":"Permission denied","details":[{"reason":"VALIDATION_REQUIRED"}]}}`, http.StatusForbidden, types.ErrorCodeAccountVerification, "account"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			raw := RelayErrorHandler(context.Background(), &http.Response{StatusCode: tt.status, Header: make(http.Header), Body: io.NopCloser(strings.NewReader(tt.body))}, false)
+			require.NotNil(t, raw)
+			public := PublicUpstreamError(raw)
+			assert.Equal(t, tt.wantPublic, public.StatusCode)
+			assert.Equal(t, tt.wantCode, public.GetErrorCode())
+			assert.Equal(t, tt.wantScope, ClassifyUpstreamError(raw))
+		})
+	}
+}
+
+func TestCodex2APIStreamBreakCodeSurvivesPublicBoundary(t *testing.T) {
+	// codex2api logs 598 after HTTP 200 was already committed. Its wire
+	// signal is the SSE error code, which the adaptor wraps with status 500.
+	raw := types.WithOpenAIError(types.OpenAIError{Message: "Upstream stream ended prematurely; safe to retry", Code: "upstream_stream_break"}, 500)
+	public := PublicUpstreamError(raw)
+	assert.Equal(t, http.StatusBadGateway, public.StatusCode)
+	assert.Equal(t, types.ErrorCodeUpstreamInterrupted, public.GetErrorCode())
+	assert.Equal(t, "transport", ClassifyUpstreamError(raw))
+	assert.Equal(t, "upstream_stream_break", string(raw.GetErrorCode()))
 }
 
 func TestRelayErrorHandlerKeepsInvalidJSONBodyInDebugLog(t *testing.T) {

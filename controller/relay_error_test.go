@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/QuantumNous/new-api/common"
+	taskdto "github.com/QuantumNous/new-api/dto"
 	"github.com/QuantumNous/new-api/relay/helper"
 	"github.com/QuantumNous/new-api/relaykit/types"
 	"github.com/QuantumNous/new-api/service"
@@ -234,6 +235,69 @@ func TestShouldRetrySkipsUnstructuredQuotaExhaustion(t *testing.T) {
 		http.StatusTooManyRequests,
 	)
 	require.False(t, shouldRetry(c, individualQuota429, 2))
+}
+
+func TestShouldRetryDoesNotAmplifyQuotaOrCustomTimeoutChannelErrors(t *testing.T) {
+	recorder := httptest.NewRecorder()
+	c, _ := gin.CreateTestContext(recorder)
+
+	quota429 := types.NewErrorWithStatusCode(
+		assertionError("Resource has been exhausted (e.g. check quota)."),
+		types.ErrorCode("channel:upstream"),
+		http.StatusTooManyRequests,
+	)
+	require.False(t, shouldRetry(c, quota429, 1))
+
+	clientClosed := types.NewErrorWithStatusCode(
+		assertionError("client closed request"),
+		types.ErrorCode("channel:upstream"),
+		499,
+	)
+	require.False(t, shouldRetry(c, clientClosed, 1))
+
+	customTimeout := types.NewErrorWithStatusCode(
+		assertionError("network read timeout"),
+		types.ErrorCode("channel:upstream"),
+		598,
+	)
+	require.False(t, shouldRetry(c, customTimeout, 1))
+
+	accountVerification := types.NewErrorWithStatusCode(
+		assertionError("Verify your account to continue"),
+		types.ErrorCode("channel:upstream"),
+		http.StatusForbidden,
+	)
+	require.False(t, shouldRetry(c, accountVerification, 1))
+}
+
+func TestShouldRetryTaskRelayMatchesUpstreamErrorClassification(t *testing.T) {
+	recorder := httptest.NewRecorder()
+	c, _ := gin.CreateTestContext(recorder)
+
+	tests := []struct {
+		name       string
+		statusCode int
+		message    string
+		wantRetry  bool
+	}{
+		{"account verification", http.StatusForbidden, "PERMISSION_DENIED: VALIDATION_REQUIRED", false},
+		{"quota exhausted", http.StatusTooManyRequests, "Resource has been exhausted (e.g. check quota).", false},
+		{"client closed", 499, "client closed request", false},
+		{"custom timeout", 598, "network read timeout", false},
+		{"model capacity", http.StatusServiceUnavailable, "No capacity available for model gemini-test on the server", true},
+		{"temporary gateway failure", http.StatusServiceUnavailable, "upstream connection failed", true},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			taskErr := &taskdto.TaskError{
+				Code:       string(types.ErrorCodeBadResponseStatusCode),
+				Message:    tt.message,
+				StatusCode: tt.statusCode,
+				Error:      assertionError(tt.message),
+			}
+			require.Equal(t, tt.wantRetry, shouldRetryTaskRelay(c, 140, taskErr, 1))
+		})
+	}
 }
 
 func TestWaitBeforeChannelFallbackHonorsCancellation(t *testing.T) {

@@ -110,8 +110,15 @@ func RelayErrorHandler(ctx context.Context, resp *http.Response, showBodyWhenFai
 
 func relayErrorHandlerAt(ctx context.Context, resp *http.Response, showBodyWhenFail bool, now time.Time) (newApiErr *types.NewAPIError) {
 	retryAfter := parseUpstreamRetryAfter(resp.Header.Get("Retry-After"), now)
+	var responseBodyText string
 	defer func() {
 		if newApiErr != nil {
+			if errorCode := classifyUpstreamBody(resp.StatusCode, responseBodyText); errorCode != "" {
+				newApiErr.UpstreamClassification = errorCode
+			}
+			if retryAfter <= 0 && IsModelCapacityError(newApiErr) {
+				retryAfter = time.Second
+			}
 			newApiErr.SetRetryAfter(retryAfter)
 		}
 	}()
@@ -123,16 +130,8 @@ func relayErrorHandlerAt(ctx context.Context, resp *http.Response, showBodyWhenF
 	}
 	CloseResponseBodyGracefully(resp)
 	var errResponse dto.GeneralErrorResponse
-	responseBodyText := string(responseBody)
+	responseBodyText = string(responseBody)
 	responseBodyPreview := common.LocalLogPreview(responseBodyText)
-	if retryAfter <= 0 && resp.StatusCode == http.StatusServiceUnavailable {
-		lowerBody := strings.ToLower(responseBodyText)
-		if strings.Contains(lowerBody, "model_capacity_exhausted") ||
-			strings.Contains(lowerBody, "no capacity available for model") ||
-			(strings.Contains(lowerBody, "temporarily unavailable") && strings.Contains(lowerBody, "retry in 1s")) {
-			retryAfter = time.Second
-		}
-	}
 	buildErrWithBody := func(message string) error {
 		if message == "" {
 			return fmt.Errorf("bad response status code %d, body: %s", resp.StatusCode, responseBodyText)
@@ -200,6 +199,16 @@ func parseUpstreamRetryAfter(value string, now time.Time) time.Duration {
 const (
 	publicInvalidRequestMessage     = "Invalid request"
 	publicRateLimitMessage          = "Rate limit exceeded. Retry later."
+	publicAuthenticationMessage     = "Provider authentication failed."
+	publicForbiddenMessage          = "The provider denied permission for this request."
+	publicQuotaMessage              = "Quota exhausted. Retry after the quota reset window."
+	publicResourceMessage           = "Resource limit reached. Retry later."
+	publicInterruptedMessage        = "The response was interrupted before completion."
+	publicModelCapacityMessage      = "Model capacity is temporarily unavailable. Retry later or use another model."
+	publicBadGatewayMessage         = "Gateway error. Retry later."
+	publicTimeoutMessage            = "Request timed out. Retry later."
+	publicClientClosedMessage       = "Request was closed before completion."
+	publicAccountVerificationMsg    = "Account verification is required before this request can continue."
 	publicServiceUnavailableMessage = "Service temporarily unavailable"
 )
 
@@ -217,6 +226,218 @@ func IsUpstreamModelUnavailable(err *types.NewAPIError) bool {
 	message := strings.TrimSpace(upstream.Message)
 	const prefix = "unknown provider for model "
 	return strings.HasPrefix(message, prefix) && strings.TrimSpace(strings.TrimPrefix(message, prefix)) != ""
+}
+
+// IsModelCapacityError recognizes provider capacity exhaustion. Capacity may
+// arrive as 429 or 503; a plain rate limit must not be classified as capacity.
+func IsModelCapacityError(err *types.NewAPIError) bool {
+	if err == nil || (err.StatusCode != http.StatusTooManyRequests && err.StatusCode != http.StatusServiceUnavailable) {
+		return false
+	}
+	return upstreamErrorClassification(err) == types.ErrorCodeModelCapacityExhausted
+}
+
+func IsQuotaExhaustionError(err *types.NewAPIError) bool {
+	if err == nil || err.StatusCode != http.StatusTooManyRequests {
+		return false
+	}
+	return upstreamErrorClassification(err) == types.ErrorCodeQuotaExhausted
+}
+
+func IsResourceExhaustionError(err *types.NewAPIError) bool {
+	return err != nil && err.StatusCode == http.StatusTooManyRequests &&
+		upstreamErrorClassification(err) == types.ErrorCodeResourceExhausted
+}
+
+func IsRateLimitError(err *types.NewAPIError) bool {
+	return err != nil && err.StatusCode == http.StatusTooManyRequests &&
+		!IsQuotaExhaustionError(err) && !IsModelCapacityError(err) && !IsResourceExhaustionError(err)
+}
+
+func IsClientClosedError(err *types.NewAPIError) bool {
+	return err != nil && err.StatusCode == 499
+}
+
+func IsAccountVerificationError(err *types.NewAPIError) bool {
+	if err == nil || err.StatusCode != http.StatusForbidden {
+		return false
+	}
+	return upstreamErrorClassification(err) == types.ErrorCodeAccountVerification
+}
+
+func IsModelUnavailableError(err *types.NewAPIError) bool {
+	if err == nil || err.StatusCode != http.StatusNotFound {
+		return false
+	}
+	lower := strings.ToLower(err.Error())
+	return strings.Contains(lower, "requested model or endpoint is unavailable") ||
+		strings.Contains(lower, "model not found") ||
+		strings.Contains(lower, "model_unavailable")
+}
+
+func IsUpstreamTimeoutError(err *types.NewAPIError) bool {
+	if err == nil {
+		return false
+	}
+	return err.StatusCode == http.StatusRequestTimeout ||
+		err.StatusCode == http.StatusGatewayTimeout ||
+		(err.StatusCode == 598 && upstreamErrorClassification(err) == types.ErrorCodeUpstreamTimeout)
+}
+
+// ClassifyUpstreamError groups the failure by cause for retry policy and
+// administrator diagnostics. It never replaces the provider status or code.
+func ClassifyUpstreamError(err *types.NewAPIError) string {
+	if err == nil {
+		return "unknown"
+	}
+	if IsAccountVerificationError(err) || err.StatusCode == http.StatusUnauthorized {
+		return "account"
+	}
+	if err.StatusCode == http.StatusForbidden {
+		return "permission"
+	}
+	if IsModelUnavailableError(err) {
+		return "model"
+	}
+	if IsQuotaExhaustionError(err) {
+		return "quota"
+	}
+	if IsResourceExhaustionError(err) {
+		return "resource_exhausted"
+	}
+	if IsModelCapacityError(err) {
+		return "model_capacity"
+	}
+	if IsClientClosedError(err) {
+		return "client_closed"
+	}
+	if IsUpstreamTimeoutError(err) {
+		return "timeout"
+	}
+	if err.StatusCode == 598 || upstreamErrorClassification(err) == types.ErrorCodeUpstreamInterrupted {
+		return "transport"
+	}
+	if IsRateLimitError(err) {
+		return "rate_limit"
+	}
+	if err.StatusCode >= http.StatusBadRequest && err.StatusCode < http.StatusInternalServerError {
+		return "request"
+	}
+	if err.StatusCode >= http.StatusInternalServerError {
+		return "gateway"
+	}
+	return "unknown"
+}
+
+func isModelCapacityMessage(rawMessage string) bool {
+	lower := strings.ToLower(rawMessage)
+	return strings.Contains(lower, "model_capacity_exhausted") ||
+		strings.Contains(lower, "no capacity available for model") ||
+		strings.Contains(lower, "model capacity exhausted") ||
+		(strings.Contains(lower, "model") && strings.Contains(lower, "temporarily unavailable") && strings.Contains(lower, "retry in 1s"))
+}
+
+// upstreamErrorClassification prefers the classification captured from the
+// upstream body, then falls back to the provider code or message so errors
+// built outside RelayErrorHandler still classify consistently.
+func upstreamErrorClassification(err *types.NewAPIError) types.ErrorCode {
+	if err.UpstreamClassification != "" {
+		return err.UpstreamClassification
+	}
+	// Some adaptors carry the provider reason in code rather than message.
+	if code := classifyUpstreamBody(err.StatusCode, string(err.GetErrorCode())); code != "" {
+		return code
+	}
+	return classifyUpstreamBody(err.StatusCode, err.Error())
+}
+
+func classifyUpstreamBody(statusCode int, rawBody string) types.ErrorCode {
+	// Extract only error fields. Echoed request content or metadata must not
+	// decide whether a provider error is an account failure or a quota failure.
+	var envelope struct {
+		Error struct {
+			Message string          `json:"message"`
+			Status  string          `json:"status"`
+			Code    json.RawMessage `json:"code"`
+			Details []struct {
+				Reason string `json:"reason"`
+			} `json:"details"`
+		} `json:"error"`
+	}
+	if common.Unmarshal([]byte(rawBody), &envelope) == nil &&
+		(envelope.Error.Message != "" || envelope.Error.Status != "" || len(envelope.Error.Details) > 0) {
+		rawBody = envelope.Error.Message + " " + envelope.Error.Status
+		var code string
+		if common.Unmarshal(envelope.Error.Code, &code) == nil {
+			rawBody += " " + code
+		}
+		for _, detail := range envelope.Error.Details {
+			rawBody += " " + detail.Reason
+		}
+	}
+	if statusCode == http.StatusTooManyRequests || statusCode == http.StatusServiceUnavailable {
+		if isModelCapacityMessage(rawBody) {
+			return types.ErrorCodeModelCapacityExhausted
+		}
+	}
+	if statusCode == http.StatusForbidden && isAccountVerificationMessage(rawBody) {
+		return types.ErrorCodeAccountVerification
+	}
+	lower := strings.ToLower(rawBody)
+	if statusCode >= 500 && strings.Contains(lower, "upstream_stream_break") {
+		return types.ErrorCodeUpstreamInterrupted
+	}
+	if statusCode == http.StatusTooManyRequests {
+		if isQuotaMessage(rawBody) {
+			return types.ErrorCodeQuotaExhausted
+		}
+		if strings.Contains(lower, "rate_limit_exceeded") {
+			return types.ErrorCodeRateLimitExceeded
+		}
+		if strings.Contains(lower, "resource has been exhausted") || strings.Contains(lower, "resource_exhausted") {
+			return types.ErrorCodeResourceExhausted
+		}
+	}
+	if statusCode == 598 {
+		if strings.Contains(lower, "unexpected eof") || strings.Contains(lower, "response interrupted") {
+			return types.ErrorCodeUpstreamInterrupted
+		}
+		if strings.Contains(lower, "timeout") || strings.Contains(lower, "timed out") || strings.Contains(lower, "deadline exceeded") {
+			return types.ErrorCodeUpstreamTimeout
+		}
+	}
+	return ""
+}
+
+func isQuotaMessage(rawMessage string) bool {
+	lower := strings.ToLower(rawMessage)
+	return strings.Contains(lower, "individual quota reached") ||
+		strings.Contains(lower, "quota exhausted") ||
+		strings.Contains(lower, "quota_exhausted") ||
+		strings.Contains(lower, "quota reached")
+}
+
+func isAccountVerificationMessage(rawMessage string) bool {
+	lower := strings.ToLower(rawMessage)
+	return strings.Contains(lower, "validation_required") ||
+		strings.Contains(lower, "validation required") ||
+		strings.Contains(lower, "verify your account") ||
+		strings.Contains(lower, "account verification") ||
+		strings.Contains(lower, "verify your identity")
+}
+
+func isKnownUpstreamClassification(code types.ErrorCode) bool {
+	switch code {
+	case types.ErrorCodeModelCapacityExhausted,
+		types.ErrorCodeAccountVerification,
+		types.ErrorCodeQuotaExhausted,
+		types.ErrorCodeResourceExhausted,
+		types.ErrorCodeRateLimitExceeded,
+		types.ErrorCodeUpstreamTimeout,
+		types.ErrorCodeUpstreamInterrupted:
+		return true
+	}
+	return false
 }
 
 // PublicUpstreamError rebuilds the public envelope. Request error messages
@@ -241,7 +462,7 @@ func PublicUpstreamError(upstreamErr *types.NewAPIError) *types.NewAPIError {
 	case types.ClaudeError:
 		rawMessage = relayError.Message
 	}
-	statusCode, message, code := publicUpstreamErrorPolicy(upstreamErr.StatusCode, rawMessage)
+	statusCode, message, code := publicUpstreamErrorPolicy(upstreamErr.StatusCode, rawMessage, upstreamErrorClassification(upstreamErr))
 	if IsUpstreamModelUnavailable(upstreamErr) {
 		statusCode, message, code = http.StatusServiceUnavailable, publicServiceUnavailableMessage, types.ErrorCodeServiceUnavailable
 	}
@@ -256,7 +477,7 @@ func PublicUpstreamTaskError(upstreamErr *taskdto.TaskError) *taskdto.TaskError 
 		return nil
 	}
 
-	statusCode, message, code := publicUpstreamErrorPolicy(upstreamErr.StatusCode, upstreamErr.Message)
+	statusCode, message, code := publicUpstreamErrorPolicy(upstreamErr.StatusCode, upstreamErr.Message, types.ErrorCode(upstreamErr.Code))
 	return &taskdto.TaskError{
 		Code:       string(code),
 		Message:    message,
@@ -283,7 +504,31 @@ func EmbeddedUpstreamError(responseBody []byte) *types.NewAPIError {
 	return types.NewOpenAIError(errors.New(message), types.ErrorCodeBadResponse, http.StatusInternalServerError)
 }
 
-func publicUpstreamErrorPolicy(statusCode int, rawMessage string) (int, string, types.ErrorCode) {
+func publicUpstreamErrorPolicy(statusCode int, rawMessage string, classification types.ErrorCode) (int, string, types.ErrorCode) {
+	errorCode := classification
+	if !isKnownUpstreamClassification(errorCode) {
+		errorCode = classifyUpstreamBody(statusCode, rawMessage)
+	}
+	if statusCode == 499 {
+		return 499, publicClientClosedMessage, types.ErrorCodeClientClosedRequest
+	}
+	if statusCode == 598 {
+		switch errorCode {
+		case types.ErrorCodeUpstreamInterrupted:
+			return http.StatusBadGateway, publicInterruptedMessage, types.ErrorCodeUpstreamInterrupted
+		case types.ErrorCodeUpstreamTimeout:
+			return http.StatusGatewayTimeout, publicTimeoutMessage, types.ErrorCodeUpstreamTimeout
+		}
+		return http.StatusBadGateway, publicBadGatewayMessage, types.ErrorCodeUpstreamBadGateway
+	}
+	if statusCode == http.StatusForbidden &&
+		(errorCode == types.ErrorCodeAccountVerification || isAccountVerificationMessage(rawMessage)) {
+		return http.StatusForbidden, publicAccountVerificationMsg, types.ErrorCodeAccountVerification
+	}
+	if (statusCode == http.StatusTooManyRequests || statusCode == http.StatusServiceUnavailable) &&
+		errorCode == types.ErrorCodeModelCapacityExhausted {
+		return http.StatusServiceUnavailable, publicModelCapacityMessage, types.ErrorCodeModelCapacityExhausted
+	}
 	if statusCode >= http.StatusBadRequest && statusCode <= 599 &&
 		publicRequestRejectionPattern.MatchString(rawMessage) && !privateRequestErrorPattern.MatchString(rawMessage) {
 		code := types.ErrorCodeInvalidRequest
@@ -291,6 +536,26 @@ func publicUpstreamErrorPolicy(statusCode int, rawMessage string) (int, string, 
 			code = types.ErrorCodeServiceUnavailable
 		}
 		return statusCode, publicProviderErrorMessage(rawMessage, publicInvalidRequestMessage), code
+	}
+	if statusCode == http.StatusForbidden && publicRequestRejectionPattern.MatchString(rawMessage) {
+		// A rejection reason contaminated with operational details stays
+		// private instead of being published as a generic permission error.
+		return http.StatusServiceUnavailable, publicServiceUnavailableMessage, types.ErrorCodeServiceUnavailable
+	}
+	if statusCode >= 500 && errorCode == types.ErrorCodeUpstreamInterrupted {
+		return http.StatusBadGateway, publicInterruptedMessage, types.ErrorCodeUpstreamInterrupted
+	}
+	if statusCode == http.StatusRequestTimeout || statusCode == http.StatusGatewayTimeout {
+		return statusCode, publicTimeoutMessage, types.ErrorCodeUpstreamTimeout
+	}
+	if statusCode == http.StatusUnauthorized {
+		return http.StatusUnauthorized, publicAuthenticationMessage, types.ErrorCodeUpstreamAuthentication
+	}
+	if statusCode == http.StatusForbidden {
+		return http.StatusForbidden, publicForbiddenMessage, types.ErrorCodeUpstreamForbidden
+	}
+	if statusCode == http.StatusBadGateway {
+		return http.StatusBadGateway, publicProviderErrorMessage(rawMessage, publicServiceUnavailableMessage), types.ErrorCodeBadResponseStatusCode
 	}
 	switch statusCode {
 	case http.StatusBadRequest,
@@ -303,9 +568,13 @@ func publicUpstreamErrorPolicy(statusCode int, rawMessage string) (int, string, 
 		http.StatusUnprocessableEntity:
 		return http.StatusBadRequest, publicRequestErrorMessage(statusCode, rawMessage), types.ErrorCodeInvalidRequest
 	case http.StatusTooManyRequests:
+		if errorCode == types.ErrorCodeQuotaExhausted {
+			return http.StatusTooManyRequests, publicQuotaMessage, types.ErrorCodeQuotaExhausted
+		}
+		if errorCode == types.ErrorCodeResourceExhausted {
+			return http.StatusTooManyRequests, publicResourceMessage, types.ErrorCodeResourceExhausted
+		}
 		return http.StatusTooManyRequests, publicRateLimitMessage, types.ErrorCodeRateLimitExceeded
-	case http.StatusBadGateway:
-		return http.StatusBadGateway, publicProviderErrorMessage(rawMessage, publicServiceUnavailableMessage), types.ErrorCodeBadResponseStatusCode
 	default:
 		return http.StatusServiceUnavailable, publicServiceUnavailableMessage, types.ErrorCodeServiceUnavailable
 	}

@@ -498,6 +498,20 @@ func shouldRetry(c *gin.Context, openaiErr *types.NewAPIError, retryTimes int) b
 		// Keep request errors and the established timeout exclusions terminal.
 		return operation_setting.ShouldRetryByStatusCode(code)
 	}
+	if service.IsClientClosedError(openaiErr) || openaiErr.StatusCode == 598 {
+		// The client is gone or the custom gateway marked the exchange as
+		// non-retryable; another upstream attempt cannot help.
+		return false
+	}
+	if service.IsAccountVerificationError(openaiErr) {
+		return false
+	}
+	if service.IsQuotaExhaustionError(openaiErr) || service.IsResourceExhaustionError(openaiErr) {
+		// Antigravity uses this body for credential/project quota exhaustion but
+		// often omits Retry-After. Retrying a mapped channel in the same request
+		// just sends the same exhausted project through another channel ID.
+		return false
+	}
 	if types.IsChannelError(openaiErr) {
 		return true
 	}
@@ -511,12 +525,6 @@ func shouldRetry(c *gin.Context, openaiErr *types.NewAPIError, retryTimes int) b
 		return false
 	}
 	code := openaiErr.StatusCode
-	if code == http.StatusTooManyRequests && isQuotaExhaustionWithoutRetryHint(openaiErr) {
-		// Antigravity uses this body for credential/project quota exhaustion but
-		// often omits Retry-After. Retrying a mapped channel in the same request
-		// just sends the same exhausted project through another channel ID.
-		return false
-	}
 	// A long upstream retry window is a quota/capacity boundary, not a
 	// transient channel failure. Retrying another channel in the same request
 	// is especially harmful for mapped channels that share the same CPA/project:
@@ -536,16 +544,6 @@ func shouldRetry(c *gin.Context, openaiErr *types.NewAPIError, retryTimes int) b
 		return false
 	}
 	return operation_setting.ShouldRetryByStatusCode(code)
-}
-
-func isQuotaExhaustionWithoutRetryHint(err *types.NewAPIError) bool {
-	if err == nil || err.RetryAfter() > 0 {
-		return false
-	}
-	lower := strings.ToLower(err.Error())
-	return strings.Contains(lower, "resource has been exhausted") ||
-		strings.Contains(lower, "individual quota reached") ||
-		strings.Contains(lower, "quota exhausted")
 }
 
 const maxChannelFallbackDelay = 5 * time.Second
@@ -616,6 +614,9 @@ func recordChannelErrorLog(c *gin.Context, channelError types.ChannelError, rawE
 		adminInfo["raw_upstream_error"] = common.LocalLogPreview(rawErr.ErrorWithStatusCode())
 		adminInfo["upstream_error_type"] = rawErr.GetErrorType()
 		adminInfo["upstream_error_code"] = rawErr.GetErrorCode()
+		adminInfo["upstream_error_scope"] = service.ClassifyUpstreamError(rawErr)
+		adminInfo["upstream_status_code"] = rawErr.StatusCode
+		adminInfo["upstream_classification"] = string(rawErr.UpstreamClassification)
 		other["admin_info"] = adminInfo
 		startTime := common.GetContextKeyTime(c, constant.ContextKeyRequestStartTime)
 		if startTime.IsZero() {
@@ -897,6 +898,14 @@ func shouldRetryTaskRelay(c *gin.Context, channelId int, taskErr *taskdto.TaskEr
 	if _, ok := c.Get("specific_channel_id"); ok {
 		return false
 	}
+	if taskErr.LocalError {
+		return false
+	}
+	rawErr := types.NewErrorWithStatusCode(errors.New(taskErr.Message), types.ErrorCode(taskErr.Code), taskErr.StatusCode)
+	if service.IsClientClosedError(rawErr) || service.IsAccountVerificationError(rawErr) ||
+		service.IsQuotaExhaustionError(rawErr) || service.IsResourceExhaustionError(rawErr) || taskErr.StatusCode == 598 {
+		return false
+	}
 	if taskErr.StatusCode == http.StatusTooManyRequests {
 		return true
 	}
@@ -915,9 +924,6 @@ func shouldRetryTaskRelay(c *gin.Context, channelId int, taskErr *taskdto.TaskEr
 	}
 	if taskErr.StatusCode == 408 {
 		// azure处理超时不重试
-		return false
-	}
-	if taskErr.LocalError {
 		return false
 	}
 	if taskErr.StatusCode/100 == 2 {

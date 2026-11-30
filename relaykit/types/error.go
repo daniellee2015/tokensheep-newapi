@@ -79,6 +79,16 @@ const (
 	ErrorCodeModelNotFound          ErrorCode = "model_not_found"
 	ErrorCodePromptBlocked          ErrorCode = "prompt_blocked"
 	ErrorCodeRateLimitExceeded      ErrorCode = "rate_limit_exceeded"
+	ErrorCodeQuotaExhausted         ErrorCode = "quota_exhausted"
+	ErrorCodeResourceExhausted      ErrorCode = "resource_exhausted"
+	ErrorCodeModelCapacityExhausted ErrorCode = "model_capacity_exhausted"
+	ErrorCodeUpstreamInterrupted    ErrorCode = "upstream_response_interrupted"
+	ErrorCodeUpstreamBadGateway     ErrorCode = "upstream_bad_gateway"
+	ErrorCodeUpstreamTimeout        ErrorCode = "upstream_timeout"
+	ErrorCodeClientClosedRequest    ErrorCode = "client_closed_request"
+	ErrorCodeAccountVerification    ErrorCode = "account_verification_required"
+	ErrorCodeUpstreamAuthentication ErrorCode = "upstream_authentication_failed"
+	ErrorCodeUpstreamForbidden      ErrorCode = "upstream_forbidden"
 	ErrorCodeServiceUnavailable     ErrorCode = "service_unavailable"
 
 	// sql error
@@ -100,6 +110,8 @@ type NewAPIError struct {
 	StatusCode     int
 	Metadata       json.RawMessage
 	retryAfter     time.Duration
+	// Preserve provider diagnostics separately from the gateway classification.
+	UpstreamClassification ErrorCode `json:"-"`
 }
 
 // SetRetryAfter stores a validated upstream retry delay for gateway retry policy.

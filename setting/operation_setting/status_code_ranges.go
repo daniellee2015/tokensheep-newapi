@@ -31,6 +31,8 @@ var AutomaticRetryStatusCodeRanges = []StatusCodeRange{
 var alwaysSkipRetryStatusCodes = map[int]struct{}{
 	504: {},
 	524: {},
+	499: {},
+	598: {},
 }
 
 var alwaysSkipRetryCodes = map[types.ErrorCode]struct{}{
