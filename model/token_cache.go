@@ -61,6 +61,14 @@ func cacheInitToken(token Token) (int, error) {
 	if token.AllowIps != nil {
 		allowIps = *token.AllowIps
 	}
+	rpmLimit := ""
+	if token.RpmLimit != nil {
+		rpmLimit = strconv.Itoa(*token.RpmLimit)
+	}
+	concurrencyLimit := ""
+	if token.ConcurrencyLimit != nil {
+		concurrencyLimit = strconv.Itoa(*token.ConcurrencyLimit)
+	}
 	const script = `
 if redis.call('EXISTS', KEYS[2]) == 1 then
   return 0
@@ -74,8 +82,9 @@ redis.call('HSET', KEYS[1],
   'CreatedTime', ARGV[5], 'AccessedTime', ARGV[6], 'ExpiredTime', ARGV[7],
   'UnlimitedQuota', ARGV[8], 'ModelLimitsEnabled', ARGV[9], 'ModelLimits', ARGV[10],
   'AllowIps', ARGV[11], 'Group', ARGV[12], 'CrossGroupRetry', ARGV[13],
-  'AutoGroups', ARGV[14], 'RemainQuota', ARGV[15], 'UsedQuota', ARGV[16])
-redis.call('EXPIRE', KEYS[1], ARGV[17])
+  'AutoGroups', ARGV[14], 'RpmLimit', ARGV[15], 'ConcurrencyLimit', ARGV[16],
+  'RemainQuota', ARGV[17], 'UsedQuota', ARGV[18])
+redis.call('EXPIRE', KEYS[1], ARGV[19])
 return 1`
 
 	return common.RDB.Eval(context.Background(), script, []string{
@@ -85,7 +94,7 @@ return 1`
 		token.CreatedTime, token.AccessedTime, token.ExpiredTime,
 		strconv.FormatBool(token.UnlimitedQuota), strconv.FormatBool(token.ModelLimitsEnabled),
 		token.ModelLimits, allowIps, token.Group, strconv.FormatBool(token.CrossGroupRetry),
-		token.AutoGroups, token.RemainQuota, token.UsedQuota,
+		token.AutoGroups, rpmLimit, concurrencyLimit, token.RemainQuota, token.UsedQuota,
 		tokenCacheTTLSeconds(),
 	).Int()
 }
