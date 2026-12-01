@@ -51,11 +51,25 @@
 | 400–599，包含明确的上下文超限或内容安全拒绝原因，且不含私有运维信息 | 保留原状态 | 保留具体拒绝说明，包括 token 上限、安全原因及修改建议 | 4xx：`invalid_request`；5xx：`service_unavailable` |
 | 400、422 | 400 | 请求错误保留上游 message（安全原因码、token 上限、字段与格式说明）；夹带运维信息时返回固定不可用提示；空消息才回退 `Invalid request` | `invalid_request` |
 | 404、405、409、410、413、415 | 400 | 按状态返回本站固定的资源、方法、冲突、过期、大小或格式提示 | `invalid_request` |
-| 429 | 429 | `Rate limit exceeded. Retry later.` | `rate_limit_exceeded` |
+| 429：明确 `QUOTA_EXHAUSTED` / `Individual quota reached` | 429 | `Quota exhausted. Retry after the quota reset window.` | `quota_exhausted` |
+| 429：无明确原因的 `RESOURCE_EXHAUSTED` | 429 | `Resource limit reached. Retry later.` | `resource_exhausted` |
+| 429：普通速率限制 | 429 | `Rate limit exceeded. Retry later.` | `rate_limit_exceeded` |
+| 429 或 503：模型容量不足 | 503 | `Model capacity is temporarily unavailable. Retry later or use another model.` | `model_capacity_exhausted` |
+| 401 | 401 | `Provider authentication failed.` | `upstream_authentication_failed` |
+| 403：账号验证 | 403 | `Account verification is required before this request can continue.` | `account_verification_required` |
+| 403：其它权限拒绝（不含内容安全拒绝原因） | 403 | `The provider denied permission for this request.` | `upstream_forbidden` |
+| 408、504；598 带明确超时原因 | 408/504 | `Request timed out. Retry later.` | `upstream_timeout` |
+| 598 带 `unexpected EOF`；5xx 携带 `upstream_stream_break` | 502（已开始 SSE 时仅发送错误事件） | `The response was interrupted before completion.` | `upstream_response_interrupted` |
+| 其它 598 | 502 | `Gateway error. Retry later.` | `upstream_bad_gateway` |
+| 499 | 499 | `Request was closed before completion.` | `client_closed_request` |
 | 502 | 502 | 保留可公开的上游 message；空消息或夹带运维信息时返回固定不可用提示 | `bad_response_status_code` |
-| 其余 401、403、408、500–599、无效状态及其它状态 | 503 | `Service temporarily unavailable` | `service_unavailable` |
+| 其余 500、503（非模型容量）、无效状态及其它状态 | 503 | `Service temporarily unavailable` | `service_unavailable` |
 
-表中规则按顺序匹配。明确拒绝原因优先于通用状态分类；仅提及 safety 服务不可用不属于内容安全拒绝。
+表中规则按顺序匹配。明确拒绝原因优先于通用状态分类；仅提及 safety 服务不可用不属于内容安全拒绝。502 与带明确拒绝原因的 4xx/5xx 仍按 2026-10-22 边界透传可公开说明，分类增强不改变这两个出口。
+
+同一上游原因可能使用不同的 HTTP 状态。只有明确模型容量信号，才归为 `model_capacity_exhausted`，不能将所有 429 解释为模型容量问题。`RESOURCE_EXHAUSTED` 本身不能区分速率、账号、项目或额度桶；存在 `RATE_LIMIT_EXCEEDED` 时优先识别短时限流。管理员日志保留渠道返回的状态、消息、原始 code 和独立的 `upstream_error_scope` / `upstream_classification`；普通用户看到上表中的状态与协议合约，请求错误可保留具体 message。
+
+codex2api 的 499、598 也可能仅为它的访问日志状态。HTTP 200 已发出之后，new-api 需要识别 SSE 的 `upstream_stream_break`，不能假设它收到的 HTTP 状态就是 598。已向客户端写出字节时只能结束该流，不可重新开始另一条模型响应。
 
 Midjourney 的 `23`、`30` 仅映射为 HTTP 429 和固定限流文案，其它非成功 code 映射为 HTTP 503 和固定不可用文案；不返回原 `description`、`result` 或 `properties`。
 

@@ -33,6 +33,15 @@ services:
 #      - LOG_SQL_CLICKHOUSE_TTL_DAYS=0 # OPTIONAL: ClickHouse log retention days. Unset or 0 disables automatic deletion; set to e.g. 30 to keep 30 days
       - REDIS_CONN_STRING=redis://:123456@redis:6379 # ⚠️ IMPORTANT: Change the password in production!
       - TZ=Asia/Shanghai
+      - SMTP_SERVER=${SMTP_SERVER:-}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_SSL_ENABLED=${SMTP_SSL_ENABLED:-false}
+      - SMTP_STARTTLS_ENABLE=${SMTP_STARTTLS_ENABLE:-false}
+      - SMTP_INSECURE_SKIP_VERIFY=${SMTP_INSECURE_SKIP_VERIFY:-false}
+      - SMTP_ACCOUNT=${SMTP_ACCOUNT:-}
+      - SMTP_FROM=${SMTP_FROM:-}
+      - SMTP_TOKEN=${SMTP_TOKEN:-}
+      - SMTP_FORCE_AUTH_LOGIN=${SMTP_FORCE_AUTH_LOGIN:-false}
       - ERROR_LOG_ENABLED=true # 是否启用错误日志记录 (Whether to enable error log recording)
       - BATCH_UPDATE_ENABLED=true  # 是否启用批量更新 (Whether to enable batch update)
       - NODE_NAME=new-api-node-1  # 节点名称，用于审计日志中标识节点身份；多节点/容器部署时建议设置 (Node name used in audit logs; recommended when running multiple instances or in containers)

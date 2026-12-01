@@ -52,6 +52,13 @@ interface StatCardProps {
   action?: ReactNode
   iconTone?: IconBadgeTone
   compactMobile?: boolean
+  // R21-C: small line rendered between the value block and the
+  // visualization slot. Used by the "requests" summary card to surface
+  // the live concurrency counter ("current 3 / 100") without adding a
+  // fourth top-level card or hijacking the sparkline area. Kept as
+  // ReactNode so callers can compose their own layout (progress bar,
+  // muted text, tooltip) — StatCard just reserves the slot.
+  footnote?: ReactNode
 }
 
 const TONE_CLASSES: Record<StatCardTone, string> = {
@@ -324,6 +331,15 @@ export function StatCard(props: StatCardProps) {
       </div>
 
       {valueContent}
+
+      {props.footnote !== undefined && props.footnote !== null && (
+        <div
+          className='text-muted-foreground text-[11px] leading-tight sm:text-xs'
+          data-testid='stat-card-footnote'
+        >
+          {props.footnote}
+        </div>
+      )}
 
       <div className='hidden sm:block'>{visualization}</div>
     </div>

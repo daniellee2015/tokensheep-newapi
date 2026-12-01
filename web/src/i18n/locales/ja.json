@@ -5646,7 +5646,16 @@
     "Legacy metric; first-content timing was not recorded.": "旧方式の計測です。最初のコンテンツ時刻は記録されていません。",
     "First upstream event; not first model content.": "上流の最初のイベントであり、モデルの最初のコンテンツではありません。",
     "End-to-end output rate": "エンドツーエンド出力速度",
-    "Output tokens / total duration; not model generation speed.": "出力トークン数 / 合計時間。モデルの生成速度ではありません。"
+    "Output tokens / total duration; not model generation speed.": "出力トークン数 / 合計時間。モデルの生成速度ではありません。",
+    "Unable to determine": "判定できません",
+    "Exit IP address": "接続元 IP アドレス",
+    "If you are already in a supported region, check your network location and try again.": "対応地域にいる場合は、接続元ネットワークの地域を確認してから、もう一度お試しください。",
+    "Service unavailable in this region": "現在の地域ではご利用いただけません",
+    "The TokenSheep website is not available in your current region. Please access it from a supported region.": "TokenSheep のウェブサイトは、現在の地域ではご利用いただけません。対応地域からアクセスしてください。",
+    "Check access again": "アクセスを再確認",
+    "Current region": "現在の地域",
+    "Region access information": "地域別のアクセスについて",
+    "Regional availability": "提供地域"
   },
   "Upstream Error Masking": "Upstream Error Masking",
   "Error Message Masking": "Error Message Masking",

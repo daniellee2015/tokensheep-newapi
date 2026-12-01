@@ -70,6 +70,11 @@ type AutoGroupOrderItemProps = {
   // or a group name that no longer appears in `/api/user/self/groups`)
   // renders no badge, preserving the pre-R16-5 look.
   kind?: ApiKeyGroupKind
+  // R21-A: forward the RPM ceiling for channel-kind rows so the badge
+  // renders "1000 RPM" instead of the flat label. Same nullability rule as
+  // `kind` — undefined means older backend or group missing from the map,
+  // and the badge collapses to nothing.
+  rpm?: number
   index: number
   count: number
   onMove: (index: number, direction: 'up' | 'down') => void
@@ -117,7 +122,7 @@ function AutoGroupOrderItem(props: AutoGroupOrderItemProps) {
         <span className='min-w-0 truncate text-sm font-medium'>
           {props.group}
         </span>
-        <GroupKindBadge kind={props.kind} />
+        <GroupKindBadge kind={props.kind} rpm={props.rpm} />
       </span>
       <div className='flex shrink-0 gap-1'>
         <Button
@@ -307,7 +312,7 @@ export function AutoGroupOrderEditor(props: AutoGroupOrderEditorProps) {
                   chip layout is where that gets reviewed. Renders nothing
                   for `auto` / undefined `kind`.
                 */}
-                <GroupKindBadge kind={option.kind} />
+                <GroupKindBadge kind={option.kind} rpm={option.rpm} />
                 {option.desc && (
                   <span
                     data-slot='global-auto-order-description'
@@ -358,6 +363,7 @@ export function AutoGroupOrderEditor(props: AutoGroupOrderEditorProps) {
                 key={group}
                 group={group}
                 kind={source?.kind}
+                rpm={source?.rpm}
                 index={index}
                 count={props.value.length}
                 onMove={handleMove}

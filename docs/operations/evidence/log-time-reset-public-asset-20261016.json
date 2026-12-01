@@ -1,0 +1,10 @@
+{
+  "version": "20261016-log-time-range-reset",
+  "asset": "https://free.tokensheep.fun/static/js/async/9016.cb54d1e6eb.js",
+  "local_sha256": "0bbf2cf1ee7042d23bad6c09328e76cabb229bec1a593ce4ad66cf11e22d14f2",
+  "public_sha256": "0bbf2cf1ee7042d23bad6c09328e76cabb229bec1a593ce4ad66cf11e22d14f2",
+  "api_unauthenticated_checks": {
+    "api.tokensheep.fun": 401,
+    "direct.tokensheep.fun": 401
+  }
+}

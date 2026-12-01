@@ -61,6 +61,17 @@ await i18n.use(initReactI18next).init({
         'keys.groupKind.tier': 'tier',
         'keys.groupKind.commercial': 'commercial',
         'keys.groupKind.channel': 'channel',
+        // R21-A: the channel branch now surfaces the raw RPM ceiling
+        // instead of the flat "channel" label, and tier / commercial pills
+        // get tooltip copy explaining what each one means. Keep these
+        // resources aligned with src/i18n/locales/en.json.
+        'keys.rateBadge.rpmLabel': '{{rpm}} RPM',
+        'keys.rateBadge.rpmLabelK': '{{rpmK}}K RPM',
+        'keys.rateBadge.channelTooltip':
+          'This group has a station-wide ceiling of {{rpm}} requests per minute, shared by all users. Independent of your personal concurrency limit.',
+        'keys.rateBadge.tierTooltip':
+          "Your tier's personal in-flight concurrency limit.",
+        'keys.rateBadge.commercialTooltip': 'Commercial contract tier.',
         Auto: 'Auto',
         Ratio: 'Ratio',
         'Search...': 'Search...',
@@ -115,13 +126,69 @@ describe('GroupKindBadge R16-5', () => {
     expect(badge?.className).toContain('amber')
   })
 
-  test("kind='channel' renders the channel label with muted style", () => {
+  test("kind='channel' with no rpm falls back to no badge (R21-A)", () => {
+    // R21-A: the channel branch stopped rendering the flat "channel"
+    // label. The pill now carries the raw RPM ceiling, which is the
+    // actionable signal a user needs. When rpm is missing the badge
+    // collapses to nothing rather than showing a misleading "0 RPM" (that
+    // reads as a hard block, not "no ceiling recorded") or the old flat
+    // label. Pinning this branch prevents an accidental regression that
+    // resurrects the old text.
     const { container } = wrap(<GroupKindBadge kind='channel' />)
+    expect(container).toBeEmptyDOMElement()
+  })
+
+  test("kind='channel' with rpm=0 falls back to no badge (R21-A)", () => {
+    // Zero explicitly means "no ceiling configured for this group" in the
+    // backend contract — same visual as the undefined case for the same
+    // reason. If a future change starts treating 0 as "unlimited" or a
+    // literal hard-zero, the semantics need to be decided in the badge,
+    // not silently displayed as "0 RPM".
+    const { container } = wrap(<GroupKindBadge kind='channel' rpm={0} />)
+    expect(container).toBeEmptyDOMElement()
+  })
+
+  test("kind='channel' with rpm=1000 renders '1000 RPM' with muted style", () => {
+    // R21-A headline: instead of "channel", the channel-kind pill shows
+    // the concrete RPM number. The muted style stays — channel is a
+    // routing signal, not an identity signal (amber is reserved for
+    // commercial). Verifying both the label and the style prevents the
+    // pill from silently re-picking up amber during a refactor.
+    const { container } = wrap(<GroupKindBadge kind='channel' rpm={1000} />)
     const badge = container.querySelector('span')
     expect(badge).not.toBe(null)
-    expect(badge?.textContent).toBe('channel')
+    expect(badge?.textContent).toBe('1000 RPM')
     expect(badge?.className).toContain('bg-muted')
     expect(badge?.className).not.toContain('amber')
+  })
+
+  test("kind='channel' with rpm=100000 renders the compact '100K RPM' variant (R21-A)", () => {
+    // R21-A compact variant: five-digit RPM values would blow the pill
+    // out of the collapsed trigger's horizontal budget. Any value at or
+    // above 10000 collapses to the K form. Threshold pinned so a future
+    // "always show full number" refactor gets caught here.
+    const { container } = wrap(<GroupKindBadge kind='channel' rpm={100000} />)
+    const badge = container.querySelector('span')
+    expect(badge).not.toBe(null)
+    expect(badge?.textContent).toBe('100K RPM')
+  })
+
+  test("kind='channel' with rpm=10000 crosses into the K threshold (R21-A boundary)", () => {
+    // Exact boundary — 10000 is the smallest value that uses the K form.
+    // Documenting the boundary here so anyone tweaking the threshold in
+    // GroupKindBadge sees the intent (>=10000, not >10000).
+    const { container } = wrap(<GroupKindBadge kind='channel' rpm={10000} />)
+    const badge = container.querySelector('span')
+    expect(badge?.textContent).toBe('10K RPM')
+  })
+
+  test("kind='channel' with rpm=9999 keeps the raw form (R21-A boundary)", () => {
+    // Boundary counterpart — the largest value that still shows the raw
+    // number rather than the K variant. Prevents the threshold from
+    // drifting to >10000 accidentally.
+    const { container } = wrap(<GroupKindBadge kind='channel' rpm={9999} />)
+    const badge = container.querySelector('span')
+    expect(badge?.textContent).toBe('9999 RPM')
   })
 
   test("kind='auto' renders nothing", () => {
@@ -164,6 +231,11 @@ const triggerOptions = [
     desc: 'Upstream channel',
     ratio: 3,
     kind: 'channel' as const,
+    // R21-A: channel-kind options now need an RPM ceiling for the badge
+    // to render. 1000 is the canonical fixture used across trigger,
+    // auto-order, and inherited-chip tests below so a search for the
+    // expected label ("1000 RPM") turns up all three call sites.
+    rpm: 1000,
   },
   { value: 'legacy', label: 'legacy', desc: 'No kind field', ratio: 1 },
 ]
@@ -219,10 +291,15 @@ describe('R18 GroupKindBadge in PopoverTrigger', () => {
     expect(badge.className).toContain('amber')
   })
 
-  test("collapsed trigger with kind='channel' uses the muted pill", () => {
+  test("collapsed trigger with kind='channel' surfaces the RPM pill (R21-A)", () => {
+    // R21-A: the collapsed trigger is where the badge does most of its
+    // work — the user picks a channel group then keeps working with the
+    // drawer closed. Surfacing "1000 RPM" here means the user can plan
+    // around the ceiling without opening the picker again. Muted style
+    // stays; amber is still reserved for commercial identity.
     render(<ComboboxHarness initialValue='claude-max' />)
     const trigger = screen.getByRole('combobox')
-    const badge = within(trigger).getByText('channel')
+    const badge = within(trigger).getByText('1000 RPM')
     expect(badge.className).toContain('bg-muted')
     expect(badge.className).not.toContain('amber')
   })
@@ -234,7 +311,7 @@ describe('R18 GroupKindBadge in PopoverTrigger', () => {
     const trigger = screen.getByRole('combobox')
     expect(within(trigger).queryByText('tier')).toBe(null)
     expect(within(trigger).queryByText('commercial')).toBe(null)
-    expect(within(trigger).queryByText('channel')).toBe(null)
+    expect(within(trigger).queryByText(/RPM/)).toBe(null)
   })
 
   test('collapsed trigger renders no kind badge when kind is undefined', () => {
@@ -245,7 +322,7 @@ describe('R18 GroupKindBadge in PopoverTrigger', () => {
     const trigger = screen.getByRole('combobox')
     expect(within(trigger).queryByText('tier')).toBe(null)
     expect(within(trigger).queryByText('commercial')).toBe(null)
-    expect(within(trigger).queryByText('channel')).toBe(null)
+    expect(within(trigger).queryByText(/RPM/)).toBe(null)
     // The label itself is still visible.
     expect(within(trigger).getByText('legacy')).toBeInTheDocument()
   })
@@ -298,6 +375,9 @@ const autoOptions = [
     desc: 'Upstream channel',
     ratio: 3,
     kind: 'channel' as const,
+    // R21-A: mirror the trigger fixture so the auto-order rows and the
+    // inherited chip row assert on "1000 RPM" as the channel label.
+    rpm: 1000,
   },
   { value: 'legacy', label: 'legacy', desc: 'Older-backend row', ratio: 1 },
 ]
@@ -349,7 +429,7 @@ describe('R18 GroupKindBadge in AutoGroupOrderItem', () => {
     expect(commercialPill.className).toContain('amber')
 
     const channelRow = findRow('claude-max')
-    const channelPill = within(channelRow).getByText('channel')
+    const channelPill = within(channelRow).getByText('1000 RPM')
     expect(channelPill.className).toContain('bg-muted')
     expect(channelPill.className).not.toContain('amber')
   })
@@ -364,7 +444,7 @@ describe('R18 GroupKindBadge in AutoGroupOrderItem', () => {
     const row = findRow('legacy')
     expect(within(row).queryByText('tier')).toBe(null)
     expect(within(row).queryByText('commercial')).toBe(null)
-    expect(within(row).queryByText('channel')).toBe(null)
+    expect(within(row).queryByText(/RPM/)).toBe(null)
   })
 
   test('row falls back to globalOptions when the option is filtered out of the picker', () => {
@@ -441,12 +521,15 @@ describe('R18 GroupKindBadge in inherited chip row', () => {
     }
     expect(within(bestie).getByText('tier').className).toContain('bg-muted')
     expect(within(retail).getByText('commercial').className).toContain('amber')
-    expect(within(channel).getByText('channel').className).toContain('bg-muted')
+    // R21-A: inherited chips carry the same RPM pill as the auto-order
+    // rows so an admin reviewing the inherited default sees the ceiling
+    // inline. Muted style stays.
+    expect(within(channel).getByText('1000 RPM').className).toContain('bg-muted')
     // Legacy row (no kind) still shows the name but no pill.
     const legacy = byName('legacy')
     if (!legacy) throw new Error('Expected legacy inherited chip')
     expect(within(legacy).queryByText('tier')).toBe(null)
     expect(within(legacy).queryByText('commercial')).toBe(null)
-    expect(within(legacy).queryByText('channel')).toBe(null)
+    expect(within(legacy).queryByText(/RPM/)).toBe(null)
   })
 })

@@ -1,0 +1,157 @@
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"testing"
+	"time"
+)
+
+func TestAuditQuotaGroupsRemainSeparate(t *testing.T) {
+	buckets, err := parseQuota([]byte(`{"groups":[{"buckets":[{"bucketId":"gemini-weekly","window":"weekly","remainingFraction":0.89334446},{"bucketId":"gemini-5h","window":"5h","remainingFraction":0.98178166}]},{"buckets":[{"bucketId":"3p-weekly","window":"weekly","remainingFraction":0},{"bucketId":"3p-5h","window":"5h","remainingFraction":1}]}]}`))
+	if err != "" {
+		t.Fatal(err)
+	}
+	if got := buckets["gemini-weekly"].Fraction; got != 0.89334446 {
+		t.Errorf("Gemini weekly must stay 0.89334446, got %v", got)
+	}
+}
+
+func TestAuditOperatorControlsReachPolicy(t *testing.T) {
+	s, ok, err := parseHostConfig([]byte("enabled: true\nclose_on_problem: false\ndisable_on_low_quota: false\ncool_default_sec: 25\ncool_max_sec: 50\ndead_confirmations: 7\n"))
+	if err != nil || !ok {
+		t.Fatalf("parse: %v", err)
+	}
+	p := NewPolicy(s.policyConfig())
+	low := p.Account("low")
+	p.Observe(low, map[string]Bucket{"gemini-weekly": {Fraction: 0}, "gemini-5h": {Fraction: 1}}, 100)
+	problem := p.Account("problem")
+	p.Fail(problem, "account_disabled", 100)
+	refresh := p.Account("refresh")
+	for i := 0; i < 3; i++ {
+		p.Fail(refresh, "auth_refresh_failed", 100)
+	}
+	for _, a := range p.Plan(100) {
+		if a.Kind == ActionDisable {
+			t.Errorf("operator setting ignored: %+v", a)
+		}
+	}
+	rate := p.Account("rate")
+	p.Rate(rate, 100, nil)
+	if rate.CoolUntil != 125 {
+		t.Errorf("cool_default_sec=25, actual cooldown=%d", rate.CoolUntil-100)
+	}
+	retry := int64(100)
+	p.Rate(rate, 100, &retry)
+	if rate.CoolUntil != 150 {
+		t.Errorf("cool_max_sec=50, actual cooldown=%d", rate.CoolUntil-100)
+	}
+}
+
+func TestAuditNativeProviderFieldAcceptsAdvertisedString(t *testing.T) {
+	_, _, err := parseHostConfig([]byte("providers: antigravity\n"))
+	if err != nil {
+		t.Errorf("ConfigFields advertises a string, parser rejected it: %v", err)
+	}
+}
+
+func TestAuditRecoveryHonorsManagementContract(t *testing.T) {
+	disabled := true
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var body struct {
+			Disabled         bool    `json:"disabled"`
+			ExpectedDisabled bool    `json:"expected_disabled"`
+			Problem          *string `json:"daemon_problem"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+			t.Error(err)
+			w.WriteHeader(400)
+			return
+		}
+		if disabled != body.ExpectedDisabled {
+			http.Error(w, "credential disabled state changed", 409)
+			return
+		}
+		if body.Problem != nil && disabled != body.Disabled {
+			http.Error(w, "diagnostic publication cannot change credential status", 409)
+			return
+		}
+		disabled = body.Disabled
+		w.WriteHeader(200)
+	}))
+	defer server.Close()
+	s := defaultSettings()
+	s.CPAURL = server.URL
+	s.ManagementKey = "test"
+	e := &Engine{settings: s, policy: NewPolicy(s.policyConfig())}
+	a := e.policy.Account("ready")
+	a.Disabled = true
+	a.Owned = true
+	if err := e.apply(Action{Name: "ready", Kind: ActionEnable, Reason: "recovered"}, s); err != nil {
+		t.Errorf("healthy daemon-owned credential could not recover: %v", err)
+	}
+	if disabled {
+		t.Error("credential remains disabled")
+	}
+}
+
+func TestAuditFailedCycleMustReportUnhealthy(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		http.Error(w, "diagnostic publication cannot change credential status", 409)
+	}))
+	defer server.Close()
+	s := defaultSettings()
+	s.CPAURL = server.URL
+	s.ManagementKey = "test"
+	s.Apply = true
+	e := &Engine{settings: s, policy: NewPolicy(s.policyConfig())}
+	e.call = func(method string, _ []byte) ([]byte, error) {
+		switch method {
+		case "host.auth.list":
+			return []byte(`{"ok":true,"result":{"files":[{"name":"ready","auth_index":"idx","provider":"antigravity","disabled":true}]}}`), nil
+		case "host.auth.get":
+			return []byte(`{"ok":true,"result":{"json":{}}}`), nil
+		default:
+			return nil, fmt.Errorf("unexpected call %s", method)
+		}
+	}
+	now := time.Now().Unix()
+	a := e.policy.Account("ready")
+	a.AuthIndex = "idx"
+	a.Disabled = true
+	a.Owned = true
+	a.ObservedAt = now
+	a.NextProbe = now + 3600
+	a.Buckets = map[string]Bucket{"gemini-weekly": {Fraction: 1}, "gemini-5h": {Fraction: 1}}
+	e.Cycle(context.Background())
+	r := e.Snapshot()
+	if r.Health == "ok" || r.Error == "" {
+		t.Errorf("409 was hidden: health=%q error=%q", r.Health, r.Error)
+	}
+}
+
+func TestAuditPanelSettingsSurviveHostReload(t *testing.T) {
+	e := NewEngine(nil, t.TempDir())
+	s := e.current()
+	s.PollSec = 77
+	s.CloseOnProblem = false
+	s.DisableOnLowQuota = false
+	if err := e.SaveSettings(s); err != nil {
+		t.Fatal(err)
+	}
+	restarted := NewEngine(nil, e.workDir)
+	if restarted.Settings().CloseOnProblem || restarted.Settings().DisableOnLowQuota {
+		t.Error("saved false switches reset to true while reading JSON")
+	}
+	host, ok, err := parseHostConfig([]byte("enabled: true\napply: true\npoll_sec: 30\n"))
+	if err != nil || !ok {
+		t.Fatal(err)
+	}
+	restarted.Apply(host)
+	if restarted.Settings().PollSec != 77 {
+		t.Errorf("saved panel poll_sec=77 overwritten by host config: %d", restarted.Settings().PollSec)
+	}
+}

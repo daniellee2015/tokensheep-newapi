@@ -172,6 +172,13 @@ export function ApiKeysMutateDrawer({
           // can badge each option. Older backends omit it and the badge is
           // simply skipped.
           kind: info.kind,
+          // R21-A: forward the per-group RPM ceiling + window so the badge on
+          // channel-kind entries can render "1000 RPM" instead of the flat
+          // label. `snake_case` from the API, `camelCase` in the option shape
+          // to match the frontend convention. Both fields optional so older
+          // backends without R21-A degrade gracefully to the R16-5 look.
+          rpm: info.rpm,
+          rpmWindowMinutes: info.rpm_window_minutes,
         }
       }),
     [groupsData, t]

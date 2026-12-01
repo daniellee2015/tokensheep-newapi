@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-10-16T07:17:28.868855+00:00",
+  "version": "20261016-log-relative-dates",
+  "assets": [
+    {
+      "path": "/static/js/async/9016.78347f70fd.js",
+      "sha256": "7b746a62b9bea22125c63bfa750b711ae7ffbd83eb530a7047e2b2a22710bdf4",
+      "matches_local": true
+    }
+  ],
+  "api_entrypoints": {
+    "api.tokensheep.fun": 401,
+    "direct.tokensheep.fun": 401
+  }
+}

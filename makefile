@@ -1,5 +1,6 @@
 WEB_DIR = ./web
 API_DIR = .
+BIN_DIR = ./bin
 DEV_WEB_PORT ?= 5173
 DEV_COMPOSE_FILE = docker-compose.dev.yml
 DEV_POSTGRES_SERVICE = postgres
@@ -8,9 +9,20 @@ DEV_POSTGRES_DB = new-api
 DEV_POSTGRES_USER = root
 DEV_SQLITE_PATH ?= one-api.db
 
-.PHONY: all build-web build-all-web start-api dev dev-api dev-api-rebuild dev-web reset-setup test
+.PHONY: all build build-api build-web build-all-web start-api dev dev-api dev-api-rebuild dev-web reset-setup test verify check tidy
 
 all: build-all-web start-api
+
+build-api:
+	@echo "Building Go API binary..."
+	@mkdir -p $(BIN_DIR)
+	@if [ ! -f "web/dist/index.html" ]; then \
+		mkdir -p "web/dist"; \
+		printf '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Tokensheep API</title></head><body><div id="root">Tokensheep API placeholder</div></body></html>\n' > "web/dist/index.html"; \
+	fi
+	go build -o $(BIN_DIR)/tokensheep-newapi .
+
+build: build-api
 
 build-web:
 	@echo "Building web frontend..."
@@ -47,6 +59,18 @@ test:
 		GOWORK=off go test $$root_packages
 	@echo "Testing relaykit Go module..."
 	@cd relaykit && GOWORK=off go test ./...
+
+verify:
+	@./scripts/verify.sh all
+
+check:
+	@./scripts/verify.sh quick
+
+tidy:
+	@echo "Tidying root Go module..."
+	@go mod tidy
+	@echo "Tidying relaykit Go module..."
+	@cd relaykit && go mod tidy
 
 reset-setup:
 	@echo "Resetting local setup wizard state..."

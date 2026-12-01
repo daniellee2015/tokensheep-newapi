@@ -31,6 +31,15 @@ services:
       - REDIS_CONN_STRING=redis://redis
       - TZ=Asia/Shanghai
       - BATCH_UPDATE_ENABLED=true
+      - SMTP_SERVER=${SMTP_SERVER:-}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_SSL_ENABLED=${SMTP_SSL_ENABLED:-false}
+      - SMTP_STARTTLS_ENABLE=${SMTP_STARTTLS_ENABLE:-false}
+      - SMTP_INSECURE_SKIP_VERIFY=${SMTP_INSECURE_SKIP_VERIFY:-false}
+      - SMTP_ACCOUNT=${SMTP_ACCOUNT:-}
+      - SMTP_FROM=${SMTP_FROM:-}
+      - SMTP_TOKEN=${SMTP_TOKEN:-}
+      - SMTP_FORCE_AUTH_LOGIN=${SMTP_FORCE_AUTH_LOGIN:-false}
       # Local HTTP dev mode: keep Secure=false and leave TRUSTED_URL unset. This disables the refresh/logout OriginGuard so the :5173 -> :3000 dev proxy works.
       - SESSION_COOKIE_SECURE=false
       # For HTTPS only: set Secure=true and list every exact trusted HTTPS browser Origin. This does not configure relay CORS.

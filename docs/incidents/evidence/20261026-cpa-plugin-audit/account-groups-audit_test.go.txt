@@ -1,0 +1,7 @@
+package main
+import "testing"
+func TestAuditDenyPolicyCannotFallThroughWithoutHeaderIdentity(t *testing.T) {
+ e,_:=newTestEngine(t,"enabled: true\nunbound: deny\n","a.json")
+ out:=runPick(t,e,"","gpt-5","a.json")
+ if out.errCode=="" { t.Fatalf("unbound=deny returned no error and Handled=%v for an identity absent from headers",out.response.Handled) }
+}

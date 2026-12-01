@@ -98,8 +98,7 @@ func InitEnv() {
 			}
 		}
 	}
-	SMTPStartTLSEnabled = GetEnvOrDefaultBool("SMTP_STARTTLS_ENABLE", GetEnvOrDefaultBool("SMTP_STARTTLS_ENABLED", false))
-	SMTPInsecureSkipVerify = GetEnvOrDefaultBool("SMTP_INSECURE_SKIP_VERIFY", GetEnvOrDefaultBool("SMTP_TLS_INSECURE_SKIP_VERIFY", false))
+	initSMTPSettingsFromEnv()
 
 	// Parse requestInterval and set RequestInterval
 	requestInterval, _ = strconv.Atoi(os.Getenv("POLLING_INTERVAL"))
@@ -134,6 +133,18 @@ func InitEnv() {
 	SearchRateLimitNum = GetEnvOrDefault("SEARCH_RATE_LIMIT", 100)
 	SearchRateLimitDuration = int64(GetEnvOrDefault("SEARCH_RATE_LIMIT_DURATION", 60))
 	initConstantEnv()
+}
+
+func initSMTPSettingsFromEnv() {
+	SMTPServer = GetEnvOrDefaultString("SMTP_SERVER", SMTPServer)
+	SMTPPort = GetEnvOrDefault("SMTP_PORT", SMTPPort)
+	SMTPSSLEnabled = GetEnvOrDefaultBool("SMTP_SSL_ENABLED", SMTPSSLEnabled)
+	SMTPStartTLSEnabled = GetEnvOrDefaultBool("SMTP_STARTTLS_ENABLE", GetEnvOrDefaultBool("SMTP_STARTTLS_ENABLED", SMTPStartTLSEnabled))
+	SMTPInsecureSkipVerify = GetEnvOrDefaultBool("SMTP_INSECURE_SKIP_VERIFY", GetEnvOrDefaultBool("SMTP_TLS_INSECURE_SKIP_VERIFY", SMTPInsecureSkipVerify))
+	SMTPAccount = GetEnvOrDefaultString("SMTP_ACCOUNT", SMTPAccount)
+	SMTPFrom = GetEnvOrDefaultString("SMTP_FROM", SMTPFrom)
+	SMTPToken = GetEnvOrDefaultString("SMTP_TOKEN", SMTPToken)
+	SMTPForceAuthLogin = GetEnvOrDefaultBool("SMTP_FORCE_AUTH_LOGIN", SMTPForceAuthLogin)
 }
 
 func initUserSessionSettings() {

@@ -67,6 +67,15 @@ export async function getUserGroups(): Promise<{
       // groups and upstream channel groups into a single flat map.
       // Optional because older backends don't send it.
       kind?: 'tier' | 'commercial' | 'channel' | 'auto'
+      // R21-A: per-group RPM ceiling and the window (in minutes) it applies
+      // over, so the API-key picker can render "1000 RPM" on channel-kind
+      // badges instead of the flat "channel" label. `rpm=0` means the
+      // backend hasn't configured a ceiling for this group and the frontend
+      // treats it as "unlimited / not applicable" → the badge is skipped.
+      // Both fields optional so an older backend (pre-R21) still parses
+      // cleanly and the picker degrades to the R16-5 kind label.
+      rpm?: number
+      rpm_window_minutes?: number
     }
   >
 }> {
